@@ -16,6 +16,9 @@
 #       Compare per-quadrant IN/OUT counts with ONE consolidated CSV (Video Title,
 #       Colony ID, Video Date, NW Enter/Exit, ...) or a folder of per-video CSVs;
 #       fit OLS regression statistics and save a two-panel graph.
+#   python ant_tracker_modular.py --regression ./counts.csv --videos ./videos --recursive
+#   python ant_tracker_modular.py --regression ./counts.csv --video ./a/X.MP4 --video ./b/Y.MP4
+#       Regression on a folder and all its subfolders, or on chosen video files.
 #   python ant_tracker_modular.py --gui --regression ./counts.csv --videos ./videos
 #       The same in the GUI's Regression tab (pre-filled; click Run). The
 #       plain GUI also has the Regression tab.
@@ -25,9 +28,9 @@
 #
 # SHARED OPTIONS:
 #   --videos DIR            Video folder for --run, --gui, --regression, --optimize.
-#   --video FILE            A video for --run or --gui (instead of --videos);
-#                           repeat it for several videos from any folders.
-#                           Their outputs go directly in the output folder.
+#   --video FILE            A video for --run, --gui or --regression (instead
+#                           of --videos); repeat it for several videos from any
+#                           folders. Their outputs go directly in the output folder.
 #   --parameters FILE       JSON parameter preset (GUI, --run, regression; base
 #                           settings for Optuna). --settings is an alias.
 #   --circle-file FILE      One circle for every video (--run, --gui, regression).
@@ -42,7 +45,7 @@
 #                           in a terminal (Enter = version detected from git);
 #                           the GUI asks before each run.
 #
-# BATCH OPTIONS (--run and --gui):
+# BATCH OPTIONS (--run and --gui; --recursive also works with --regression):
 #   --recursive             Include every subfolder of --videos. Skips hidden
 #                           folders, macOS ._ files, *_counted.mp4 renders and
 #                           the output folder. Outputs mirror the folder tree:
@@ -3084,6 +3087,7 @@ class RegressionTab:
         self.root = app.root
         self.ground_truth: str | None = None
         self.videos_dir: str | None = None
+        self.video_files: list[str] = []   # used when source is "files"
         self.parameters_file: str | None = None
         self.parameter_values: dict = dict(DEFAULT_PARAMETERS)
         self.circle_file: str | None = None
@@ -3096,13 +3100,15 @@ class RegressionTab:
         self._plot_photo = None
         self._last_summary: dict | None = None
         self._build(parent)
-        self._refresh_plan()
+        self._source_changed()   # show folder or file controls, then check inputs
 
     # ── layout ───────────────────────────────────────────────────────────
     def _build(self, parent):
         self.quadrant_var = tk.StringVar(value="All")
         self.render_var = tk.BooleanVar(value=False)
         self.skip_var = tk.BooleanVar(value=False)
+        self.source_var = tk.StringVar(value="folder")    # "folder" or "files"
+        self.recursive_var = tk.BooleanVar(value=False)
         note = App._note
         panel = App._panel
 
@@ -3127,9 +3133,30 @@ class RegressionTab:
             side=tk.LEFT, expand=True, fill=tk.X, padx=(2, 0))
 
         box = panel(side, "Videos")
+        row = tk.Frame(box)
+        row.pack(fill=tk.X, padx=4, pady=(2, 0))
+        ttk.Radiobutton(row, text="Folder", value="folder", variable=self.source_var,
+                        command=self._source_changed).pack(side=tk.LEFT)
+        ttk.Radiobutton(row, text="Video files", value="files", variable=self.source_var,
+                        command=self._source_changed).pack(side=tk.LEFT, padx=(8, 0))
         self._vid_lbl = note(box, "Not chosen")
-        tk.Button(box, text="Choose video folder…", command=self._choose_videos).pack(
-            fill=tk.X, padx=4, pady=(0, 4))
+        self._folder_row = tk.Frame(box)
+        self._folder_row.pack(fill=tk.X, padx=4, pady=(0, 2))
+        tk.Button(self._folder_row, text="Choose video folder…",
+                  command=self._choose_videos).pack(fill=tk.X)
+        self._recursive_chk = ttk.Checkbutton(
+            self._folder_row, text="Include subfolders (--recursive)",
+            variable=self.recursive_var, command=self._refresh_plan)
+        self._recursive_chk.pack(anchor=tk.W)
+        self._files_row = tk.Frame(box)
+        self._files_row.pack(fill=tk.X, padx=4, pady=(0, 2))
+        tk.Button(self._files_row, text="Add videos…", command=self._add_video_files).pack(
+            side=tk.LEFT, expand=True, fill=tk.X)
+        tk.Button(self._files_row, text="Add a folder's videos…",
+                  command=self._add_folder_videos).pack(side=tk.LEFT, expand=True, fill=tk.X,
+                                                        padx=(2, 0))
+        tk.Button(self._files_row, text="Clear", command=self._clear_video_files).pack(
+            side=tk.LEFT, padx=(2, 0))
         self._drop_lbl = tk.Label(box, text="", relief=tk.GROOVE, bd=2, height=2,
                                   font=("Arial", 8), fg="#555", bg="#fafafa", wraplength=260)
         self._drop_lbl.pack(fill=tk.X, padx=4, pady=(0, 4))
@@ -3198,7 +3225,7 @@ class RegressionTab:
             side=tk.LEFT, expand=True, fill=tk.X)
         tk.Button(row, text="Open output folder", command=self._open_output).pack(
             side=tk.LEFT, expand=True, fill=tk.X, padx=(2, 0))
-        self._status_lbl = tk.Label(side, text="Choose the hand counts and the video folder.",
+        self._status_lbl = tk.Label(side, text="Choose the hand counts and the videos.",
                                     wraplength=290, justify=tk.LEFT, font=("Arial", 9),
                                     bg="#f4f4f4", fg="#333")
         self._status_lbl.pack(anchor=tk.W, pady=6)
@@ -3251,7 +3278,7 @@ class RegressionTab:
             except Exception:
                 enabled = False
         self._drop_lbl.config(
-            text=("⬇  Drop the hand-count CSV and/or the video folder here" if enabled
+            text=("⬇  Drop the hand-count CSV, a video folder or video files here" if enabled
                   else "Drag & drop is off (pip install tkinterdnd2)"))
 
     def _on_drop(self, event):
@@ -3273,12 +3300,20 @@ class RegressionTab:
             if path.is_file() and path.suffix.lower() == ".csv":
                 self.ground_truth = str(path)
                 notes.append(f"hand counts: {path.name}")
+            elif path.is_file() and _is_video_file(path):
+                self._add_files([path])
+                notes.append(f"video: {path.name}")
             elif path.is_dir():
                 has_videos = any(p.is_file() and _is_video_file(p) for p in path.iterdir())
                 has_csv = any(p.is_file() and p.suffix.lower() == ".csv" for p in path.iterdir())
-                if has_videos:
+                nested = (not has_videos and not has_csv
+                          and _folder_has_videos(path, recursive=True))
+                if has_videos or nested:
                     self.videos_dir = str(path)
-                    notes.append(f"videos: {path.name}/")
+                    self.source_var.set("folder")
+                    if nested:
+                        self.recursive_var.set(True)
+                    notes.append(f"videos: {path.name}/" + (" (subfolders)" if nested else ""))
                 elif has_csv:
                     self.ground_truth = str(path)
                     notes.append(f"hand-count folder: {path.name}/")
@@ -3287,7 +3322,7 @@ class RegressionTab:
             else:
                 notes.append(f"ignored {path.name}")
         self._update_labels()
-        self._refresh_plan()
+        self._source_changed()
         self._status("Dropped → " + "; ".join(notes))
 
     # ── helpers ──────────────────────────────────────────────────────────
@@ -3301,15 +3336,36 @@ class RegressionTab:
         value = self.quadrant_var.get()
         return None if value in ("", "All") else value
 
+    def _use_files(self) -> bool:
+        return self.source_var.get() == "files"
+
+    def _video_inputs(self) -> dict:
+        """The videos for plan/run: a folder (+ recursive) or a file list."""
+        if self._use_files():
+            return {"videos_dir": None, "video_files": list(self.video_files), "recursive": False}
+        return {"videos_dir": self.videos_dir, "video_files": None,
+                "recursive": self.recursive_var.get()}
+
+    def _has_videos(self) -> bool:
+        return bool(self.video_files) if self._use_files() else bool(self.videos_dir)
+
     def _default_output(self) -> Path | None:
-        return Path(self.videos_dir) / "regression_results" if self.videos_dir else None
+        inputs = self._video_inputs()
+        return regression_default_output(inputs["videos_dir"], inputs["video_files"])
 
     def _output(self) -> Path | None:
         return Path(self.out_dir).resolve() if self.out_dir else self._default_output()
 
     def _update_labels(self):
         self._gt_lbl.config(text=self.ground_truth or "Not chosen")
-        self._vid_lbl.config(text=self.videos_dir or "Not chosen")
+        if self._use_files():
+            n = len(self.video_files)
+            text = ("No videos added" if not n else
+                    f"{n} video(s): " + ", ".join(Path(v).name for v in self.video_files[:3])
+                    + (" …" if n > 3 else ""))
+        else:
+            text = self.videos_dir or "Not chosen"
+        self._vid_lbl.config(text=text)
         self._circle_lbl.config(text=(f"For all videos: {self.circle_file}" if self.circle_file
                                       else "Optional: one circle file for every video"))
         self._update_out_label()
@@ -3329,6 +3385,12 @@ class RegressionTab:
             self.ground_truth = str(Path(prefill["ground_truth"]).expanduser().resolve())
         if prefill.get("videos"):
             self.videos_dir = str(Path(prefill["videos"]).expanduser().resolve())
+            self.source_var.set("folder")
+        if prefill.get("video"):
+            self.video_files = []
+            self._add_files([Path(v) for v in _as_file_list(prefill["video"])])
+            self.source_var.set("files")
+        self.recursive_var.set(bool(prefill.get("recursive")))
         if prefill.get("parameters"):
             self._set_parameters(prefill["parameters"])
         if prefill.get("circle_file"):
@@ -3340,7 +3402,7 @@ class RegressionTab:
         self.render_var.set(bool(prefill.get("render_video")))
         self.skip_var.set(bool(prefill.get("skip_missing_circles")))
         self._update_labels()
-        self._refresh_plan()
+        self._source_changed()
 
     def _choose_gt_csv(self):
         path = filedialog.askopenfilename(title="Hand-count CSV",
@@ -3363,6 +3425,46 @@ class RegressionTab:
             self.videos_dir = path
             self._update_labels()
             self._refresh_plan()
+
+    def _source_changed(self):
+        """Show the folder or the file-list controls for the chosen source."""
+        files = self._use_files()
+        if files:
+            self._folder_row.pack_forget()
+            self._files_row.pack(fill=tk.X, padx=4, pady=(0, 2), after=self._vid_lbl)
+        else:
+            self._files_row.pack_forget()
+            self._folder_row.pack(fill=tk.X, padx=4, pady=(0, 2), after=self._vid_lbl)
+        self._update_labels()
+        self._refresh_plan()
+
+    def _add_files(self, paths):
+        """Add supported videos to the file list (no duplicates; order kept)."""
+        known = set(self.video_files)
+        for path in paths:
+            path = Path(path).expanduser().resolve()
+            if path.is_file() and _is_video_file(path) and str(path) not in known:
+                self.video_files.append(str(path))
+                known.add(str(path))
+        self.source_var.set("files")
+
+    def _add_video_files(self):
+        exts = " ".join(f"*{e} *{e.upper()}" for e in sorted(OPTIMIZE_VIDEO_EXTENSIONS))
+        paths = filedialog.askopenfilenames(title="Add videos",
+                                            filetypes=[("Videos", exts), ("All", "*.*")])
+        if paths:
+            self._add_files(paths)
+            self._source_changed()
+
+    def _add_folder_videos(self):
+        path = filedialog.askdirectory(title="Add every video in a folder")
+        if path:
+            self._add_files(p for p in sorted(Path(path).iterdir()) if p.is_file())
+            self._source_changed()
+
+    def _clear_video_files(self):
+        self.video_files = []
+        self._source_changed()
 
     def _set_parameters(self, path: str) -> bool:
         try:
@@ -3422,10 +3524,12 @@ class RegressionTab:
         if self._busy:
             return
         self.plan, self._plan_error = None, ""
-        if self.ground_truth and self.videos_dir:
+        self._update_out_label()
+        if self.ground_truth and self._has_videos():
             try:
-                self.plan = plan_regression(self.ground_truth, self.videos_dir,
-                                            self._quadrant(), self.circle_file)
+                self.plan = plan_regression(self.ground_truth, quadrant=self._quadrant(),
+                                            circle_file=self.circle_file,
+                                            **self._video_inputs())
             except (ValueError, OSError) as exc:
                 self._plan_error = str(exc)
         self._fill_table()
@@ -3435,7 +3539,7 @@ class RegressionTab:
         self.table.delete(*self.table.get_children())
         if self.plan is None:
             self._plan_lbl.config(text=self._plan_error or
-                                  "Choose the hand counts and the video folder")
+                                  "Choose the hand counts and the videos")
             return
         for index, pair in enumerate(self.plan["pairs"]):
             circle = pair["circle"]
@@ -3443,7 +3547,7 @@ class RegressionTab:
                 tag, details = "ready", f"{circle.source}: {circle.path}"
             else:
                 tag, details = circle.status, circle.reason
-            self.table.insert("", tk.END, iid=f"p{index}", text=pair["video"].name,
+            self.table.insert("", tk.END, iid=f"p{index}", text=pair["label"],
                               values=(pair["title"], tag, details), tags=(tag,))
         for name in self.plan["unmatched_videos"]:
             self.table.insert("", tk.END, text=name,
@@ -3463,8 +3567,8 @@ class RegressionTab:
         return {"matched": len(pairs), "ready": ready, "missing": len(pairs) - ready}
 
     def _can_run(self) -> tuple[bool, str]:
-        if not self.ground_truth or not self.videos_dir:
-            return False, "Choose the hand counts and the video folder."
+        if not self.ground_truth or not self._has_videos():
+            return False, "Choose the hand counts and the videos."
         if self.plan is None:
             return False, self._plan_error or "Nothing to check."
         c = self._counts()
@@ -3515,7 +3619,9 @@ class RegressionTab:
         self._overall_lbl.config(text=f"0/{len(self._runnable)} videos")
         self._prog_lbl.config(text="Starting…")
         self._status("Running regression…")
-        args = dict(ground_truth_dir=self.ground_truth, videos_dir=self.videos_dir,
+        inputs = self._video_inputs()
+        args = dict(ground_truth_dir=self.ground_truth, videos_dir=inputs["videos_dir"],
+                    video_files=inputs["video_files"], recursive=inputs["recursive"],
                     parameters_file=self.parameters_file, quadrant=self._quadrant(),
                     circle_file=self.circle_file, output_dir=self.out_dir,
                     render_video=self.render_var.get(), show_plot=False,
@@ -3537,7 +3643,7 @@ class RegressionTab:
         def update():
             pair = self._runnable[index - 1] if 0 < index <= len(self._runnable) else None
             if pair is not None:
-                self._overall_lbl.config(text=f"Video {index}/{total}: {pair['video'].name}")
+                self._overall_lbl.config(text=f"Video {index}/{total}: {pair['label']}")
                 iid = f"p{self.plan['pairs'].index(pair)}"
                 if self.table.exists(iid):
                     self.table.item(iid, values=(pair["title"], "running",
@@ -3617,7 +3723,7 @@ class RegressionTab:
             iid = f"p{index}"
             if not self.table.exists(iid):
                 continue
-            name = pair["video"].name
+            name = pair["label"]
             if name in by_name:
                 parts = []
                 for row in by_name[name]["comparison"]:
@@ -3651,11 +3757,13 @@ class RegressionTab:
 
     # ── extras ───────────────────────────────────────────────────────────
     def _copy_command(self):
-        if not (self.ground_truth and self.videos_dir):
-            messagebox.showinfo("Copy CLI command", "Choose the hand counts and the video folder first.")
+        if not (self.ground_truth and self._has_videos()):
+            messagebox.showinfo("Copy CLI command", "Choose the hand counts and the videos first.")
             return
+        inputs = self._video_inputs()
         command = build_command_line(
-            "regression", regression=self.ground_truth, videos=self.videos_dir,
+            "regression", regression=self.ground_truth, videos=inputs["videos_dir"],
+            video=inputs["video_files"], recursive=inputs["recursive"],
             quadrant=self._quadrant(), parameters=self.parameters_file,
             circle_file=self.circle_file, output=self.out_dir,
             render_video=self.render_var.get(), skip_missing_circles=self.skip_var.get(),
@@ -4602,41 +4710,75 @@ def _regression_circle(video: Path, gt_directory: Path, circle_file: str | None)
     raise ValueError(f'{video.name}: {lookup.reason}')
 
 
-def plan_regression(ground_truth: str, videos_dir: str, quadrant: str | None = None,
-                    circle_file: str | None = None) -> dict:
+def _regression_video_label(video: Path, vid_dir: Path | None) -> str:
+    """Name shown for a video: its path relative to the video folder when it
+    is inside one (so subfolder videos are told apart), else the file name."""
+    if vid_dir is not None:
+        try:
+            return video.relative_to(vid_dir).as_posix()
+        except ValueError:
+            pass
+    return video.name
+
+
+def plan_regression(ground_truth: str, videos_dir: str | None = None,
+                    quadrant: str | None = None, circle_file: str | None = None,
+                    recursive: bool = False, video_files=None) -> dict:
     """Pre-run check for regression (used by the CLI and the GUI).
 
-    Matches videos (top level of videos_dir) to ground-truth titles and finds
+    Videos come from EITHER videos_dir (top level, or every subfolder with
+    recursive=True) OR video_files (a list of video paths from any folders).
+    Matches them to ground-truth titles by file name (stem, any case) and finds
     each matched video's circle. Nothing is processed. Raises ValueError for
-    unusable inputs (missing folder, no videos, unreadable ground truth).
+    unusable inputs (missing folder, no videos, unreadable ground truth, or
+    two matched videos with the same name in different folders).
     """
     gt_path = Path(ground_truth).expanduser().resolve()
-    vid_dir = Path(videos_dir).expanduser().resolve()
-    if not vid_dir.is_dir():
-        raise ValueError(f'--videos is not a directory: {vid_dir}')
+    files = _as_file_list(video_files)
+    if bool(videos_dir) == bool(files):
+        raise ValueError('Choose either a video folder (--videos) or video files (--video), not both')
+    vid_dir = None
+    if videos_dir:
+        vid_dir = Path(videos_dir).expanduser().resolve()
+        if not vid_dir.is_dir():
+            raise ValueError(f'--videos is not a directory: {vid_dir}')
     if quadrant is not None:
         quadrant = quadrant.upper()
         if quadrant not in _QUADRANTS:
             raise ValueError('--quadrant must be NE, SE, SW or NW')
-    videos = sorted(p for p in vid_dir.iterdir() if p.is_file() and _is_video_file(p))
-    if not videos:
-        raise ValueError(f'No supported videos found in {vid_dir}')
+    # Same discovery as --run: skips hidden folders/files and *_counted renders.
+    videos = _videos_from_inputs(str(vid_dir) if vid_dir else None, files or None,
+                                 recursive=bool(recursive and vid_dir))
     labels = _regression_truth_catalog(str(gt_path), quadrant)
-    video_catalog = {v.stem.casefold(): v for v in videos}
+    video_catalog = {v.stem.casefold() for v in videos}
     gt_directory = gt_path.parent if gt_path.is_file() else gt_path
+    # One hand-count row can only score one video.
+    by_stem = defaultdict(list)
+    for video in videos:
+        if video.stem.casefold() in labels:
+            by_stem[video.stem.casefold()].append(video)
+    duplicates = {stem: found for stem, found in by_stem.items() if len(found) > 1}
+    if duplicates:
+        raise ValueError('These hand-count titles match more than one video (same name in '
+                         'different folders); keep one or rename them:\n' + '\n'.join(
+                             f'  {labels[stem][0]}: ' + ', '.join(str(v) for v in found)
+                             for stem, found in sorted(duplicates.items())))
     pairs = []
     for video in videos:
         key = video.stem.casefold()
         if key not in labels:
             continue
         title, truth, csv_path, colony_id, video_date = labels[key]
-        pairs.append({'video': video, 'title': title, 'truth': truth, 'csv_path': csv_path,
+        pairs.append({'video': video, 'label': _regression_video_label(video, vid_dir),
+                      'title': title, 'truth': truth, 'csv_path': csv_path,
                       'colony_id': colony_id, 'video_date': video_date,
                       'circle': _regression_circle_lookup(video, gt_directory, circle_file)})
     return {
         'ground_truth': gt_path, 'videos_dir': vid_dir, 'quadrant': quadrant,
+        'recursive': bool(recursive and vid_dir), 'video_files': [str(v) for v in videos] if files else [],
         'videos': videos, 'pairs': pairs,
-        'unmatched_videos': sorted(v.name for v in videos if v.stem.casefold() not in labels),
+        'unmatched_videos': sorted(_regression_video_label(v, vid_dir) for v in videos
+                                   if v.stem.casefold() not in labels),
         'unmatched_truth': sorted(item[0] for stem, item in labels.items()
                                   if stem not in video_catalog),
     }
@@ -4931,10 +5073,14 @@ def write_run_metadata(folder: Path, payload: dict, name: str = 'run_metadata.js
 def _write_regression_run_metadata(output: Path, parameters_file: str | None,
                                    videos: list[Path], pairs: list[tuple],
                                    circle_file: str | None, render_video: bool,
-                                   code_version: str | None = None) -> Path:
+                                   code_version: str | None = None,
+                                   videos_dir: Path | None = None,
+                                   recursive: bool = False) -> Path:
     """Write provenance beside regression metrics for reproducible comparisons."""
     payload = build_run_metadata('regression', code_version, parameters_file, {
-        'execution': {'videos_directory': str(Path(videos[0]).parent),
+        'execution': {'videos_directory': str(videos_dir) if videos_dir else None,
+                      'video_files': None if videos_dir else [str(v) for v in videos],
+                      'recursive': bool(recursive),
                       'video_count_found': len(videos), 'video_count_evaluated': len(pairs),
                       'render_video': bool(render_video),
                       'shared_circle_file': (str(Path(circle_file).expanduser().resolve())
@@ -4947,15 +5093,30 @@ def _write_regression_run_metadata(output: Path, parameters_file: str | None,
     return write_run_metadata(output, payload, 'regression_run_metadata.json')
 
 
-def run_regression_mode(ground_truth_dir: str, videos_dir: str,
+def regression_default_output(videos_dir: Path | str | None, videos=None) -> Path | None:
+    """Default regression output root: <videos>/regression_results for a
+    folder, or <folder of the first video>/regression_results for files."""
+    if videos_dir:
+        return Path(videos_dir).expanduser().resolve() / 'regression_results'
+    files = _as_file_list(videos)
+    if files:
+        return Path(files[0]).expanduser().resolve().parent / 'regression_results'
+    return None
+
+
+def run_regression_mode(ground_truth_dir: str, videos_dir: str | None,
                         parameters_file: str | None = None,
                         quadrant: str | None = None, circle_file: str | None = None,
                         output_dir: str | None = None, render_video: bool = False,
                         show_plot: bool = False, skip_missing_circles: bool = False,
                         progress_cb=None, log_cb=None,
                         cancel_event: threading.Event | None = None,
-                        code_version: str | None = None):
+                        code_version: str | None = None,
+                        recursive: bool = False, video_files=None):
     """Run tracker on videos, then calculate the exact regression from the reference.
+
+    Videos: videos_dir (add recursive=True for every subfolder) OR video_files
+    (a list of video paths from any folders), as in plan_regression().
 
     Ground truth: one consolidated CSV with Video Title and quadrant Enter/Exit
     columns, OR a directory of per-video CSV count files.
@@ -4969,13 +5130,14 @@ def run_regression_mode(ground_truth_dir: str, videos_dir: str,
     and cancel_event are used by the GUI; the CLI prints to the terminal.
     """
     log = log_cb or (lambda message: print(message, flush=True))
-    plan = plan_regression(ground_truth_dir, videos_dir, quadrant, circle_file)
+    plan = plan_regression(ground_truth_dir, videos_dir, quadrant, circle_file,
+                           recursive=recursive, video_files=video_files)
     gt_path, vid_dir, quadrant = plan['ground_truth'], plan['videos_dir'], plan['quadrant']
     videos = plan['videos']
     params = load_tune_values(parameters_file) if parameters_file else {}
     # Every run gets its own folder: <output>/regression_<date-time>/
     output_root = (Path(output_dir).expanduser().resolve() if output_dir
-                   else vid_dir / 'regression_results')
+                   else regression_default_output(vid_dir, videos))
     unmatched_videos, unmatched_truth = plan['unmatched_videos'], plan['unmatched_truth']
     for name in unmatched_videos:
         log(f'WARNING: no ground truth for video {name}; skipping')
@@ -4986,25 +5148,27 @@ def run_regression_mode(ground_truth_dir: str, videos_dir: str,
         raise ValueError('These matched videos have no valid circle (create them in the GUI, '
                          'pass --circle-file, or use --skip-missing-circles):\n'
                          + '\n'.join(f"  {p['video'].name}: {p['circle'].reason}" for p in bad))
-    skipped_no_circle = [{'video': p['video'].name, 'reason': p['circle'].reason} for p in bad]
+    skipped_no_circle = [{'video': p['label'], 'reason': p['circle'].reason} for p in bad]
     for entry in skipped_no_circle:
         log(f"SKIP {entry['video']}: {entry['reason']}")
     pairs = [(p['video'], p['title'], p['truth'], p['circle'].circle, p['circle'].path,
               p['csv_path'], p['colony_id'], p['video_date'])
              for p in plan['pairs'] if p['circle'].status == 'ok']
+    labels_by_video = {p['video']: p['label'] for p in plan['pairs']}
     if not pairs:
         raise ValueError('No videos to score: none matched the ground truth'
                          + (' with a valid circle' if bad else ''))
     output = _unique_run_folder(output_root, 'regression')
     log(f'Output folder: {output}')
     metadata_path = _write_regression_run_metadata(output, parameters_file, videos, pairs,
-                                                   circle_file, render_video, code_version)
+                                                   circle_file, render_video, code_version,
+                                                   videos_dir=vid_dir, recursive=plan['recursive'])
     comparison = []
     long_rows = []
     per_video = []
     totals = {q: {'gt_in': 0, 'gt_out': 0, 'pred_in': 0, 'pred_out': 0} for q in _QUADRANTS}
     for index, (video, title, truth, circle, circle_path, truth_path, colony_id, video_date) in enumerate(pairs, 1):
-        log(f'[{index}/{len(pairs)}] Processing {video.name} | circle={circle_path.name}')
+        log(f'[{index}/{len(pairs)}] Processing {labels_by_video[video]} | circle={circle_path.name}')
         def progress(pct, msg, _index=index):
             if progress_cb is not None:
                 progress_cb(_index, len(pairs), pct, msg)
@@ -5021,7 +5185,7 @@ def run_regression_mode(ground_truth_dir: str, videos_dir: str,
             gt_in, gt_out = expected['enter'], expected['exit']
             pred_in, pred_out = int(entered[q]), int(exited[q])
             in_error, out_error = pred_in - gt_in, pred_out - gt_out
-            row = {'video': video.name, 'video_title': title,
+            row = {'video': labels_by_video[video], 'video_title': title,
                    'colony_id': colony_id, 'video_date': video_date, 'quadrant': q,
                    'ground_truth_in': gt_in, 'predicted_in': pred_in, 'in_error': in_error,
                    'in_abs_error': abs(in_error),
@@ -5040,7 +5204,7 @@ def run_regression_mode(ground_truth_dir: str, videos_dir: str,
             totals[q]['pred_in'] += pred_in; totals[q]['pred_out'] += pred_out
             log(f'  {q}: IN {pred_in} / GT {gt_in} (error {in_error:+d}); '
                   f'OUT {pred_out} / GT {gt_out} (error {out_error:+d})')
-        per_video.append({'video': video.name, 'video_title': title,
+        per_video.append({'video': labels_by_video[video], 'video_title': title,
                           'colony_id': colony_id, 'video_date': video_date,
                           'circle_file': str(circle_path), 'ground_truth_csv': str(truth_path),
                           'ground_truth': truth, 'comparison': video_rows,
@@ -5106,6 +5270,17 @@ def _is_video_file(path: Path) -> bool:
     return (path.suffix.lower() in OPTIMIZE_VIDEO_EXTENSIONS
             and not name.startswith('.')            # hidden and macOS ._ files
             and not path.stem.lower().endswith('_counted'))
+
+
+def _folder_has_videos(folder: Path, recursive: bool = False) -> bool:
+    """True if the folder (or, with recursive, any non-hidden subfolder) has a video."""
+    if not recursive:
+        return any(p.is_file() and _is_video_file(p) for p in folder.iterdir())
+    for root, dirs, files in os.walk(folder):
+        dirs[:] = [d for d in dirs if not d.startswith('.')]
+        if any(_is_video_file(Path(root) / f) for f in files):
+            return True
+    return False
 
 
 def _as_file_list(video_file) -> list[str]:
@@ -5580,7 +5755,10 @@ def build_command_line(mode: str, **opts) -> str:
         add('--strict', condition=bool(opts.get('strict')))
     elif mode == 'regression':
         add('--regression', opts.get('regression'))
-        add('--videos', opts.get('videos'))
+        add('--videos', opts.get('videos'), bool(opts.get('videos')))
+        for video in _as_file_list(opts.get('video')):
+            add('--video', video)
+        add('--recursive', condition=bool(opts.get('recursive')))
         add('--quadrant', opts.get('quadrant'), bool(opts.get('quadrant')))
         add('--show-plot', condition=bool(opts.get('show_plot')))
         add('--skip-missing-circles', condition=bool(opts.get('skip_missing_circles')))
@@ -5726,8 +5904,8 @@ def build_argument_parser():
     shared = parser.add_argument_group('shared inputs and outputs')
     shared.add_argument('--videos', metavar='DIRECTORY', help='Folder of videos for any headless mode')
     shared.add_argument('--video', metavar='FILE', action='append',
-                        help='A video for --run/--gui; repeat for several videos from any folders '
-                             '(not for Optuna/regression)')
+                        help='A video for --run/--gui/--regression; repeat for several videos '
+                             'from any folders (not for Optuna)')
     shared.add_argument('--parameters', '--settings', dest='parameters', metavar='JSON',
                         help='Parameter preset for GUI/batch/regression and base preset for Optuna')
     shared.add_argument('--ground-truth', metavar='CSV_OR_DIRECTORY',
@@ -5749,7 +5927,8 @@ def build_argument_parser():
     parser.set_defaults(render_video=False)
     batch = parser.add_argument_group('batch options (--run / --gui)')
     batch.add_argument('--recursive', action='store_true',
-                       help='Include videos in all subfolders of --videos; outputs mirror the folder tree')
+                       help='Include videos in all subfolders of --videos (--run, --gui, --regression); '
+                            'batch outputs mirror the folder tree')
     batch.add_argument('--strict', action='store_true',
                        help='Stop before processing if any circle is missing/invalid, and on the first failed video')
     specific = parser.add_argument_group('mode-specific options')
@@ -5774,12 +5953,12 @@ def _check_conflicts(parser, args, run_mode: bool, plain_gui: bool) -> None:
     batch_mode = run_mode or (args.gui and not regression_mode)
     if args.video and args.videos:
         parser.error('Use either --video FILE or --videos DIRECTORY, not both')
-    if args.video and (regression_mode or optimize_mode):
-        parser.error('--video is for --run/--gui; use --videos for folder modes')
+    if args.video and optimize_mode:
+        parser.error('--video is for --run, --gui and --regression; use --videos with --optimize')
     if args.recursive and args.video:
         parser.error('--recursive applies to a folder (--videos), not to --video files')
-    if args.recursive and not batch_mode:
-        parser.error('--recursive is only available with --run or --gui (not with --regression)')
+    if args.recursive and not (batch_mode or regression_mode):
+        parser.error('--recursive is only available with --run, --gui or --regression')
     if args.strict and not batch_mode:
         parser.error('--strict is only available with --run or --gui (not with --regression)')
     if args.skip_missing_circles and not regression_mode:
@@ -5842,6 +6021,7 @@ def main(argv=None):
             _apply_cli_parameters(args.parameters)
             App(prefill={'regression': {
                 'ground_truth': args.regression or args.ground_truth, 'videos': args.videos,
+                'video': args.video, 'recursive': args.recursive,
                 'parameters': args.parameters, 'circle_file': args.circle_file,
                 'output': args.output, 'quadrant': args.quadrant,
                 'render_video': args.render_video,
@@ -5851,14 +6031,16 @@ def main(argv=None):
             if not (args.regression or args.ground_truth):
                 args.regression = need('Ground-truth counts CSV or folder (--regression)', 'csv_or_dir',
                                        '--regression requires a ground-truth CSV or folder')
-            if not args.videos:
+            if not (args.videos or args.video):
                 args.videos = need('Video folder (--videos)', 'video_dir',
-                                   '--regression requires --videos DIRECTORY')
+                                   '--regression requires --videos DIRECTORY or --video FILE',
+                                   recursive=args.recursive)
             gt = args.regression or args.ground_truth
             args.code_version = _ask_code_version(args.code_version, can_prompt)
             if prompted:
                 print('\nEquivalent command:\n' + build_command_line(
-                    'regression', regression=gt, videos=args.videos, quadrant=args.quadrant,
+                    'regression', regression=gt, videos=args.videos, video=args.video,
+                    recursive=args.recursive, quadrant=args.quadrant,
                     show_plot=args.show_plot, skip_missing_circles=args.skip_missing_circles,
                     parameters=args.parameters,
                     circle_file=args.circle_file, output=args.output,
@@ -5868,7 +6050,8 @@ def main(argv=None):
             run_regression_mode(gt, args.videos, args.parameters, args.quadrant,
                                 args.circle_file, args.output, args.render_video, args.show_plot,
                                 skip_missing_circles=args.skip_missing_circles,
-                                code_version=args.code_version)
+                                code_version=args.code_version,
+                                recursive=args.recursive, video_files=args.video)
         elif optimize_mode:
             if not args.optimize and not (args.videos and args.ground_truth):
                 if not args.videos and not args.ground_truth and can_prompt:
