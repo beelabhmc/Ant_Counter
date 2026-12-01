@@ -5,6 +5,10 @@ Counts ants entering and leaving a hole through each quadrant (NE, SE, SW, NW). 
 ## Contents
 
 - [Set up](#set-up)
+- [Common tasks](#common-tasks)
+- [All options](#all-options)
+- [Circle files](#circle-files)
+- [Ground-truth formats](#ground-truth-formats)
 - [Ant Annotator](#ant-annotator)
 - [Ant Tracking](#ant-tracking)
   - [Inputs](#tracking-inputs) · [Options](#tracking-options) · [GUI](#tracking-in-the-gui) · [CLI](#tracking-from-the-cli) · [Outputs](#tracking-outputs)
