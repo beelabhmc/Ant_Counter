@@ -49,12 +49,6 @@ python ant_tracker_modular.py --run --videos /path/to/videos \
 # Count a folder and all its subfolders; stop if any circle is missing
 python ant_tracker_modular.py --run --videos /path/to/videos --recursive --strict
 
-# Count videos from different folders
-python ant_tracker_modular.py --run --video /data/day1/A.MP4 --video /data/day2/B.MP4
-
-# Use one circle for every video (camera did not move)
-python ant_tracker_modular.py --run --videos /path/to/videos --circle-file shared_circle.json
-
 # Open the GUI with a folder already loaded
 python ant_tracker_modular.py --gui --videos /path/to/videos --recursive
 
@@ -62,15 +56,8 @@ python ant_tracker_modular.py --gui --videos /path/to/videos --recursive
 python ant_tracker_modular.py --regression "regression_test/insample-outputs/in-sample-ground truth.csv" \
     --videos /path/to/videos --parameters annotations/ant_tuning_parameters.json
 
-# Regression, but skip videos that have no circle instead of stopping
-python ant_tracker_modular.py --regression counts.csv --videos /path/to/videos --skip-missing-circles
-
-# Regression on a folder and all its subfolders (e.g. one subfolder per day)
-python ant_tracker_modular.py --regression counts.csv --videos /path/to/videos --recursive
-
-# Regression on chosen videos from different folders
-python ant_tracker_modular.py --regression counts.csv \
-    --video /data/day1/GX010287.MP4 --video /data/day2/GX010304.MP4
+# Regression, but skip videos that have no circle instead of stopping and all its subfolders (e.g. one subfolder per day)
+python ant_tracker_modular.py --regression counts.csv --videos /path/to/videos --skip-missing-circles --recursive
 
 # Regression on one quadrant only
 python ant_tracker_modular.py --regression counts.csv --videos /path/to/videos --quadrant NE
@@ -82,7 +69,7 @@ python ant_tracker_modular.py --gui --regression counts.csv --videos /path/to/vi
 python ant_tracker_modular.py --optimize --ground-truth annotations/ground-truth \
     --videos /path/to/videos --trials 50 --output annotations/optuna_run2
 
-# Run without any questions (scripts, cron jobs)
+# Run without any questions (usually for scripts or cronjobs)
 python ant_tracker_modular.py --run --videos /path/to/videos --no-prompt --code-version v1.2.0
 ```
 
@@ -147,36 +134,18 @@ Default output folders:
 
 ## Circle files
 
-Every video needs a circle: the hole's center, its radius, and which way is north. It is stored as `<video name>_circle.json`, where the name matches the video file without its extension (`GX010287.MP4` → `GX010287_circle.json`; letter case must match on Linux).
+Every video needs a circle: the hole's center, its radius, and which way is north. It is stored as `<video name>_circle.json`, where the name matches the video file name without its extension (`GX010287.MP4` with `GX010287_circle.json`; letter case must match on Linux).
 
 **Making one:** in the GUI's Count ants tab, open the video, click the hole center, then click toward north, set the radius, and click **Save circle…**. Keep the suggested name and save it next to the video. Processing a video also writes the circle it used into the output folder.
 
-File contents (only `circle_params` is required; other fields are informational):
 
-```json
-{
-  "circle_params": {
-    "center": [1883.9, 991.5],
-    "radius": 410.0,
-    "north_angle": 179.9
-  }
-}
-```
+### Placement of Circle Files
 
-`center` and `radius` are in the video's original pixels. An older form with `north_point: [x, y]` instead of `north_angle` also works.
+| Count ants (`--run` ) | Regression (`--regression` and Regression tab) |
+|---|---|
+| Next to the video: `videos/GX010287_circle.json` | Next to the video: `videos/GX010287_circle.json` |
+| In the output folder: `<output>/GX010287_circle.json` (same subfolder when `--recursive`) | In the hand-counts folder (the folder holding the ground-truth CSV) |
 
-### Where each mode looks (first match wins)
-
-| Order | Count ants (`--run` and GUI *Find* mode) | Regression (`--regression` and Regression tab) |
-|---|---|---|
-| 1 | `--circle-file` / **Circle file for all** (used for every video) | `--circle-file` / **Circle file for all** (used for every video) |
-| 2 | Next to the video: `videos/GX010287_circle.json` | Next to the video: `videos/GX010287_circle.json` |
-| 3 | In the output folder: `<output>/GX010287_circle.json` (same subfolder when `--recursive`) | In the hand-counts folder (the folder holding the ground-truth CSV) |
-| 4 | — | In `videos/circles/GX010287_circle.json` |
-
-With subfolders or video files, "next to the video" means in that video's own folder (`videos/day1/GX010289_circle.json`), and `circles/` means a `circles/` folder beside that video.
-
-**Regression does not look in output folders** such as `batch_results/`. If you made circles in the Count ants tab and they were only written to the output folder, copy them next to the videos (or into `videos/circles/`) before running regression.
 
 **Simplest setup that works for every mode:** keep each `<name>_circle.json` next to its video.
 
@@ -203,27 +172,13 @@ GX010288,17,10/9/25,19,7,15,21,3,1,2,2
 GX010499,58,11/5/2025,,,,,,,,
 ```
 
-- **Required columns:** `Video_Title`, `Colony_ID`, `Video_Date`, plus `<Q>_Enter` and `<Q>_Exit` for each quadrant you counted (`NW`, `NE`, `SW`, `SE`). Underscores or spaces both work (`Video Title`), and case doesn't matter. Extra columns (e.g. `Weather`) are ignored.
 - **Counts** are whole numbers ≥ 0. Each quadrant needs both Enter and Exit, or neither.
-- **Blank cells are not zero.** A quadrant left blank is not scored; a row left entirely blank (like `GX010499` above) is treated as not counted, and that video is skipped.
 - **`Video_Title`** matches the video file name without its extension, ignoring case. `GX010287`, `GX010287.MP4` and `gx010287.mp4` all match `GX010287.mp4`.
 - Each title may appear only once.
 
-**Matching:** only videos with both a video file and a counted row are scored. Videos without a row, and rows without a video, are listed as warnings and skipped, so the CSV can list more or fewer videos than the folder. Only the top level of `--videos` is searched unless you add `--recursive` (GUI: **Include subfolders**). If two matched videos have the same name in different subfolders, the run stops and lists them, because one hand-count row can't score both.
-
-**Alternative: a folder of per-video CSVs**, one file per video named `<video name>.csv`, in any of these shapes:
-
-| Shape | Example |
-|---|---|
-| Long (one row per quadrant) | `quadrant,ins,outs` then `NE,7,9` … (also accepts `enter/exit`, `enters/exits`) |
-| Wide (one row) | `NE_in,NE_out,SE_in,SE_out,…` |
-| Events (one row per crossing) | `event,quadrant` then `enter,NE` or `exit_SW,SW` |
-
-When you use a folder, **every** `.csv` in it is read as hand counts, so keep it clean: tracker outputs (`*_summary.csv`, `*_counts.csv`, `*_ant_boxes.csv`) or other CSVs in the same folder stop the run with an error. If your consolidated CSV sits in a folder with other files, choose the **CSV file** (not the folder).
-
 ### Labeled positions for optimization
 
-One CSV per video in `ground-truth/`, with the same name as the video (`videos/clip01.mp4` ↔ `ground-truth/clip01.csv`), made with the [Ant Annotator](#ant-annotator):
+One CSV per video in `ground-truth/`, with the same name as the video (`videos/clip01.mp4` for `ground-truth/clip01.csv`), made with the [Ant Annotator](#ant-annotator):
 
 ```csv
 timestamp,frame,ant_x,ant_y
@@ -350,11 +305,6 @@ Before processing, every circle is checked (`Found 42 video(s) | 40 with circles
 
 The terminal ends with a list of skipped and failed videos.
 
-Exit codes:
-- `0`: done (skipped videos are fine)
-- `1`: a video failed (the rest were processed)
-- `2`: stopped early
-
 ## Hyperparameter Optimization
 
 Tunes detection settings with Optuna against hand-labeled ant positions. CLI only.
@@ -440,4 +390,4 @@ Each run writes to a new `regression_<date-time>/` folder, so earlier results ar
 | `regression_plot.png` | Predicted vs hand counts, and squared error |
 | `regression_run_metadata.json` | Date, code version, git details, parameter file and exact values used, videos and circles |
 
-put photo of regression graph on here
+![alt text](image.png)
