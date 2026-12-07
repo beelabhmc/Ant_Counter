@@ -1,0 +1,4649 @@
+{
+  "videos_evaluated": 46,
+  "observations": 368,
+  "linear_regression": {
+    "n": 368,
+    "mae": 6.092391304347826,
+    "count_rmse": 18.920744309286338,
+    "total_squared_error": 131742.0,
+    "slope": 0.47672847115252653,
+    "intercept": 3.8610553615534515,
+    "r": 0.2593840265461013,
+    "r2": 0.06728007322726859,
+    "p_value": 4.5225634462875767e-07,
+    "std_err": 0.09278183269632742,
+    "rmse": 18.148563408821783,
+    "fit_note": null
+  },
+  "mean_absolute_error_per_direction": 6.092391304347826,
+  "total_absolute_error": 2242,
+  "exact_match_rows": 38,
+  "unmatched_videos": [
+    "10_24_2025_17/GX010400.MP4",
+    "10_24_2025_57/GX010407.MP4",
+    "10_24_2025_57/GX010409.MP4",
+    "10_24_2025_57/GX010411.MP4",
+    "10_24_2025_57/GX010413.MP4",
+    "10_24_2025_57/GX010414.MP4",
+    "10_24_2025_57/GX010415.MP4",
+    "10_24_2025_58/GX010447.MP4",
+    "10_9_2025_17/GX010283.MP4",
+    "10_9_2025_17/GX010284.MP4",
+    "10_9_2025_17/GX010285.MP4",
+    "10_9_2025_17/GX010286.MP4",
+    "10_9_2025_17/GX010295.MP4",
+    "10_9_2025_17/GX010296.MP4",
+    "10_9_2025_17/GX010297.MP4",
+    "10_9_2025_57/GX010300.MP4",
+    "10_9_2025_57/GX010301.MP4",
+    "10_9_2025_57/GX010302.MP4",
+    "10_9_2025_57/GX010303.MP4",
+    "10_9_2025_57/GX010309.MP4",
+    "10_9_2025_57/GX010310.MP4",
+    "10_9_2025_57/GX010311.MP4",
+    "10_9_2025_58/GX010335.MP4",
+    "10_9_2025_58/GX010336.MP4",
+    "10_9_2025_58/GX010337.MP4",
+    "10_9_2025_58/GX010338.MP4",
+    "10_9_2025_58/GX010339.MP4",
+    "10_9_2025_58/GX010341.MP4",
+    "10_9_2025_58/GX010343.MP4",
+    "10_9_2025_58/GX010345.MP4",
+    "10_9_2025_58/GX010346.MP4",
+    "10_9_2025_58/GX010347.MP4",
+    "10_9_2025_59/GX010610.MP4",
+    "10_9_2025_59/GX010611.MP4",
+    "10_9_2025_59/GX010612.MP4",
+    "10_9_2025_59/GX010613.MP4",
+    "10_9_2025_59/GX010614.MP4",
+    "10_9_2025_59/GX010615.MP4",
+    "10_9_2025_59/GX010616.MP4",
+    "10_9_2025_59/GX010617.MP4",
+    "10_9_2025_59/GX010618.MP4",
+    "11_5_2025_57/GX010477.MP4",
+    "11_5_2025_57/GX010481.MP4",
+    "11_5_2025_57/GX010482.MP4",
+    "11_5_2025_57/GX010483.MP4",
+    "11_5_2025_58/GX010497.MP4",
+    "11_5_2025_58/GX010498.MP4",
+    "11_5_2025_58/GX010499.MP4",
+    "11_5_2025_58/GX010500.MP4",
+    "11_5_2025_58/GX010501.MP4",
+    "11_5_2025_58/GX010502.MP4",
+    "11_5_2025_58/GX010503.MP4",
+    "11_5_2025_59/GX010769.MP4",
+    "11_5_2025_59/GX010770.MP4",
+    "11_5_2025_59/GX010771.MP4"
+  ],
+  "unmatched_ground_truth": [],
+  "skipped_missing_circle": [],
+  "output_dir": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40",
+  "code_version": "d31da62-dirty",
+  "quadrant_totals": {
+    "NE": {
+      "gt_in": 291,
+      "gt_out": 368,
+      "pred_in": 238,
+      "pred_out": 257
+    },
+    "SE": {
+      "gt_in": 306,
+      "gt_out": 281,
+      "pred_in": 345,
+      "pred_out": 310
+    },
+    "SW": {
+      "gt_in": 339,
+      "gt_out": 382,
+      "pred_in": 395,
+      "pred_out": 416
+    },
+    "NW": {
+      "gt_in": 430,
+      "gt_out": 326,
+      "pred_in": 420,
+      "pred_out": 338
+    }
+  },
+  "settings_file": "/home/livia/Fall2026/Ant_Counter/annotations/ant_tuning_parameters.json",
+  "settings_applied": {
+    "DIFF_THRESH": 11,
+    "FRAME_STRIDE": 5,
+    "MIN_BLOB_AREA": 37,
+    "MAX_BLOB_AREA": 900,
+    "MORPH_CLOSE_SIZE": 3,
+    "MORPH_OPEN_SIZE": 1,
+    "CLUSTER_DISTANCE": 20,
+    "VIBRATION_PCT": 11.0,
+    "KF_PROC_POS": 8.741806546774981,
+    "KF_PROC_VEL": 2.091664006648647,
+    "KF_MEAS_POS": 3.18370013729695,
+    "MAX_TRACK_DIST": 72,
+    "TEMPORAL_MAX_GAP": 6,
+    "REACQUIRE_DISTANCE_SCALE": 1.4,
+    "MAX_COAST_FRAMES": 2,
+    "MIN_TRACK_AGE": 8,
+    "MIN_MATCH_STREAK": 3,
+    "PROCESS_SCALE": 0.35,
+    "BUFFER_ZONE": 10,
+    "CROSS_HYSTERESIS_FRAMES": 4,
+    "PATH_CONFIRM_FRAMES": 4
+  },
+  "per_video": [
+    {
+      "video": "10_24_2025_17/GX010392.MP4",
+      "video_title": "GX010392",
+      "colony_id": "17",
+      "video_date": "10/24/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010392_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 7,
+          "exit": 6
+        },
+        "SE": {
+          "enter": 3,
+          "exit": 4
+        },
+        "SW": {
+          "enter": 3,
+          "exit": 5
+        },
+        "NW": {
+          "enter": 9,
+          "exit": 10
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_24_2025_17/GX010392.MP4",
+          "video_title": "GX010392",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "NE",
+          "ground_truth_in": 7,
+          "predicted_in": 7,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 6,
+          "predicted_out": 8,
+          "out_error": 2,
+          "out_abs_error": 2,
+          "total_abs_error": 2,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_17/GX010392.MP4",
+          "video_title": "GX010392",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "SE",
+          "ground_truth_in": 3,
+          "predicted_in": 2,
+          "in_error": -1,
+          "in_abs_error": 1,
+          "ground_truth_out": 4,
+          "predicted_out": 2,
+          "out_error": -2,
+          "out_abs_error": 2,
+          "total_abs_error": 3,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_17/GX010392.MP4",
+          "video_title": "GX010392",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "SW",
+          "ground_truth_in": 3,
+          "predicted_in": 1,
+          "in_error": -2,
+          "in_abs_error": 2,
+          "ground_truth_out": 5,
+          "predicted_out": 0,
+          "out_error": -5,
+          "out_abs_error": 5,
+          "total_abs_error": 7,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_17/GX010392.MP4",
+          "video_title": "GX010392",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "NW",
+          "ground_truth_in": 9,
+          "predicted_in": 7,
+          "in_error": -2,
+          "in_abs_error": 2,
+          "ground_truth_out": 10,
+          "predicted_out": 4,
+          "out_error": -6,
+          "out_abs_error": 6,
+          "total_abs_error": 8,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010392_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_24_2025_17/GX010393.MP4",
+      "video_title": "GX010393",
+      "colony_id": "17",
+      "video_date": "10/24/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010393_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 4,
+          "exit": 3
+        },
+        "SE": {
+          "enter": 7,
+          "exit": 8
+        },
+        "SW": {
+          "enter": 16,
+          "exit": 20
+        },
+        "NW": {
+          "enter": 22,
+          "exit": 22
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_24_2025_17/GX010393.MP4",
+          "video_title": "GX010393",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "NE",
+          "ground_truth_in": 4,
+          "predicted_in": 3,
+          "in_error": -1,
+          "in_abs_error": 1,
+          "ground_truth_out": 3,
+          "predicted_out": 4,
+          "out_error": 1,
+          "out_abs_error": 1,
+          "total_abs_error": 2,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_17/GX010393.MP4",
+          "video_title": "GX010393",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "SE",
+          "ground_truth_in": 7,
+          "predicted_in": 4,
+          "in_error": -3,
+          "in_abs_error": 3,
+          "ground_truth_out": 8,
+          "predicted_out": 3,
+          "out_error": -5,
+          "out_abs_error": 5,
+          "total_abs_error": 8,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_17/GX010393.MP4",
+          "video_title": "GX010393",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "SW",
+          "ground_truth_in": 16,
+          "predicted_in": 8,
+          "in_error": -8,
+          "in_abs_error": 8,
+          "ground_truth_out": 20,
+          "predicted_out": 12,
+          "out_error": -8,
+          "out_abs_error": 8,
+          "total_abs_error": 16,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_17/GX010393.MP4",
+          "video_title": "GX010393",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "NW",
+          "ground_truth_in": 22,
+          "predicted_in": 19,
+          "in_error": -3,
+          "in_abs_error": 3,
+          "ground_truth_out": 22,
+          "predicted_out": 21,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 4,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010393_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_24_2025_17/GX010394.MP4",
+      "video_title": "GX010394",
+      "colony_id": "17",
+      "video_date": "10/24/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010394_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 1,
+          "exit": 1
+        },
+        "SE": {
+          "enter": 5,
+          "exit": 3
+        },
+        "SW": {
+          "enter": 12,
+          "exit": 8
+        },
+        "NW": {
+          "enter": 7,
+          "exit": 9
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_24_2025_17/GX010394.MP4",
+          "video_title": "GX010394",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "NE",
+          "ground_truth_in": 1,
+          "predicted_in": 2,
+          "in_error": 1,
+          "in_abs_error": 1,
+          "ground_truth_out": 1,
+          "predicted_out": 0,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 2,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_17/GX010394.MP4",
+          "video_title": "GX010394",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "SE",
+          "ground_truth_in": 5,
+          "predicted_in": 1,
+          "in_error": -4,
+          "in_abs_error": 4,
+          "ground_truth_out": 3,
+          "predicted_out": 1,
+          "out_error": -2,
+          "out_abs_error": 2,
+          "total_abs_error": 6,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_17/GX010394.MP4",
+          "video_title": "GX010394",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "SW",
+          "ground_truth_in": 12,
+          "predicted_in": 0,
+          "in_error": -12,
+          "in_abs_error": 12,
+          "ground_truth_out": 8,
+          "predicted_out": 1,
+          "out_error": -7,
+          "out_abs_error": 7,
+          "total_abs_error": 19,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_17/GX010394.MP4",
+          "video_title": "GX010394",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "NW",
+          "ground_truth_in": 7,
+          "predicted_in": 5,
+          "in_error": -2,
+          "in_abs_error": 2,
+          "ground_truth_out": 9,
+          "predicted_out": 5,
+          "out_error": -4,
+          "out_abs_error": 4,
+          "total_abs_error": 6,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010394_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_24_2025_17/GX010395.MP4",
+      "video_title": "GX010395",
+      "colony_id": "17",
+      "video_date": "10/24/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010395_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 0,
+          "exit": 0
+        },
+        "SE": {
+          "enter": 4,
+          "exit": 2
+        },
+        "SW": {
+          "enter": 6,
+          "exit": 9
+        },
+        "NW": {
+          "enter": 4,
+          "exit": 8
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_24_2025_17/GX010395.MP4",
+          "video_title": "GX010395",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "NE",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 1,
+          "out_error": 1,
+          "out_abs_error": 1,
+          "total_abs_error": 1,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_17/GX010395.MP4",
+          "video_title": "GX010395",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "SE",
+          "ground_truth_in": 4,
+          "predicted_in": 2,
+          "in_error": -2,
+          "in_abs_error": 2,
+          "ground_truth_out": 2,
+          "predicted_out": 0,
+          "out_error": -2,
+          "out_abs_error": 2,
+          "total_abs_error": 4,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_17/GX010395.MP4",
+          "video_title": "GX010395",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "SW",
+          "ground_truth_in": 6,
+          "predicted_in": 3,
+          "in_error": -3,
+          "in_abs_error": 3,
+          "ground_truth_out": 9,
+          "predicted_out": 1,
+          "out_error": -8,
+          "out_abs_error": 8,
+          "total_abs_error": 11,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_17/GX010395.MP4",
+          "video_title": "GX010395",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "NW",
+          "ground_truth_in": 4,
+          "predicted_in": 1,
+          "in_error": -3,
+          "in_abs_error": 3,
+          "ground_truth_out": 8,
+          "predicted_out": 2,
+          "out_error": -6,
+          "out_abs_error": 6,
+          "total_abs_error": 9,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010395_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_24_2025_17/GX010396.MP4",
+      "video_title": "GX010396",
+      "colony_id": "17",
+      "video_date": "10/24/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010396_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 3,
+          "exit": 0
+        },
+        "SE": {
+          "enter": 11,
+          "exit": 14
+        },
+        "SW": {
+          "enter": 6,
+          "exit": 7
+        },
+        "NW": {
+          "enter": 0,
+          "exit": 5
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_24_2025_17/GX010396.MP4",
+          "video_title": "GX010396",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "NE",
+          "ground_truth_in": 3,
+          "predicted_in": 2,
+          "in_error": -1,
+          "in_abs_error": 1,
+          "ground_truth_out": 0,
+          "predicted_out": 1,
+          "out_error": 1,
+          "out_abs_error": 1,
+          "total_abs_error": 2,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_17/GX010396.MP4",
+          "video_title": "GX010396",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "SE",
+          "ground_truth_in": 11,
+          "predicted_in": 2,
+          "in_error": -9,
+          "in_abs_error": 9,
+          "ground_truth_out": 14,
+          "predicted_out": 2,
+          "out_error": -12,
+          "out_abs_error": 12,
+          "total_abs_error": 21,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_17/GX010396.MP4",
+          "video_title": "GX010396",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "SW",
+          "ground_truth_in": 6,
+          "predicted_in": 1,
+          "in_error": -5,
+          "in_abs_error": 5,
+          "ground_truth_out": 7,
+          "predicted_out": 1,
+          "out_error": -6,
+          "out_abs_error": 6,
+          "total_abs_error": 11,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_17/GX010396.MP4",
+          "video_title": "GX010396",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "NW",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 5,
+          "predicted_out": 2,
+          "out_error": -3,
+          "out_abs_error": 3,
+          "total_abs_error": 3,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010396_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_24_2025_17/GX010397.MP4",
+      "video_title": "GX010397",
+      "colony_id": "17",
+      "video_date": "10/24/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010397_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 5,
+          "exit": 4
+        },
+        "SE": {
+          "enter": 12,
+          "exit": 8
+        },
+        "SW": {
+          "enter": 18,
+          "exit": 19
+        },
+        "NW": {
+          "enter": 5,
+          "exit": 4
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_24_2025_17/GX010397.MP4",
+          "video_title": "GX010397",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "NE",
+          "ground_truth_in": 5,
+          "predicted_in": 7,
+          "in_error": 2,
+          "in_abs_error": 2,
+          "ground_truth_out": 4,
+          "predicted_out": 5,
+          "out_error": 1,
+          "out_abs_error": 1,
+          "total_abs_error": 3,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_17/GX010397.MP4",
+          "video_title": "GX010397",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "SE",
+          "ground_truth_in": 12,
+          "predicted_in": 1,
+          "in_error": -11,
+          "in_abs_error": 11,
+          "ground_truth_out": 8,
+          "predicted_out": 1,
+          "out_error": -7,
+          "out_abs_error": 7,
+          "total_abs_error": 18,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_17/GX010397.MP4",
+          "video_title": "GX010397",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "SW",
+          "ground_truth_in": 18,
+          "predicted_in": 5,
+          "in_error": -13,
+          "in_abs_error": 13,
+          "ground_truth_out": 19,
+          "predicted_out": 5,
+          "out_error": -14,
+          "out_abs_error": 14,
+          "total_abs_error": 27,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_17/GX010397.MP4",
+          "video_title": "GX010397",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "NW",
+          "ground_truth_in": 5,
+          "predicted_in": 0,
+          "in_error": -5,
+          "in_abs_error": 5,
+          "ground_truth_out": 4,
+          "predicted_out": 0,
+          "out_error": -4,
+          "out_abs_error": 4,
+          "total_abs_error": 9,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010397_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_24_2025_17/GX010398.MP4",
+      "video_title": "GX010398",
+      "colony_id": "17",
+      "video_date": "10/24/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010398_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 6,
+          "exit": 3
+        },
+        "SE": {
+          "enter": 13,
+          "exit": 10
+        },
+        "SW": {
+          "enter": 23,
+          "exit": 25
+        },
+        "NW": {
+          "enter": 7,
+          "exit": 5
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_24_2025_17/GX010398.MP4",
+          "video_title": "GX010398",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "NE",
+          "ground_truth_in": 6,
+          "predicted_in": 2,
+          "in_error": -4,
+          "in_abs_error": 4,
+          "ground_truth_out": 3,
+          "predicted_out": 0,
+          "out_error": -3,
+          "out_abs_error": 3,
+          "total_abs_error": 7,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_17/GX010398.MP4",
+          "video_title": "GX010398",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "SE",
+          "ground_truth_in": 13,
+          "predicted_in": 2,
+          "in_error": -11,
+          "in_abs_error": 11,
+          "ground_truth_out": 10,
+          "predicted_out": 2,
+          "out_error": -8,
+          "out_abs_error": 8,
+          "total_abs_error": 19,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_17/GX010398.MP4",
+          "video_title": "GX010398",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "SW",
+          "ground_truth_in": 23,
+          "predicted_in": 8,
+          "in_error": -15,
+          "in_abs_error": 15,
+          "ground_truth_out": 25,
+          "predicted_out": 6,
+          "out_error": -19,
+          "out_abs_error": 19,
+          "total_abs_error": 34,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_17/GX010398.MP4",
+          "video_title": "GX010398",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "NW",
+          "ground_truth_in": 7,
+          "predicted_in": 1,
+          "in_error": -6,
+          "in_abs_error": 6,
+          "ground_truth_out": 5,
+          "predicted_out": 0,
+          "out_error": -5,
+          "out_abs_error": 5,
+          "total_abs_error": 11,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010398_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_24_2025_17/GX010399.MP4",
+      "video_title": "GX010399",
+      "colony_id": "17",
+      "video_date": "10/24/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010399_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 1,
+          "exit": 1
+        },
+        "SE": {
+          "enter": 1,
+          "exit": 1
+        },
+        "SW": {
+          "enter": 15,
+          "exit": 17
+        },
+        "NW": {
+          "enter": 2,
+          "exit": 0
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_24_2025_17/GX010399.MP4",
+          "video_title": "GX010399",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "NE",
+          "ground_truth_in": 1,
+          "predicted_in": 0,
+          "in_error": -1,
+          "in_abs_error": 1,
+          "ground_truth_out": 1,
+          "predicted_out": 1,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 1,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_17/GX010399.MP4",
+          "video_title": "GX010399",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "SE",
+          "ground_truth_in": 1,
+          "predicted_in": 8,
+          "in_error": 7,
+          "in_abs_error": 7,
+          "ground_truth_out": 1,
+          "predicted_out": 11,
+          "out_error": 10,
+          "out_abs_error": 10,
+          "total_abs_error": 17,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_17/GX010399.MP4",
+          "video_title": "GX010399",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "SW",
+          "ground_truth_in": 15,
+          "predicted_in": 23,
+          "in_error": 8,
+          "in_abs_error": 8,
+          "ground_truth_out": 17,
+          "predicted_out": 18,
+          "out_error": 1,
+          "out_abs_error": 1,
+          "total_abs_error": 9,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_17/GX010399.MP4",
+          "video_title": "GX010399",
+          "colony_id": "17",
+          "video_date": "10/24/25",
+          "quadrant": "NW",
+          "ground_truth_in": 2,
+          "predicted_in": 3,
+          "in_error": 1,
+          "in_abs_error": 1,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 1,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010399_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_24_2025_57/GX010408.MP4",
+      "video_title": "GX010408",
+      "colony_id": "57",
+      "video_date": "10/24/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010408_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 38,
+          "exit": 36
+        },
+        "SE": {
+          "enter": 38,
+          "exit": 41
+        },
+        "SW": {
+          "enter": 5,
+          "exit": 5
+        },
+        "NW": {
+          "enter": 17,
+          "exit": 16
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_24_2025_57/GX010408.MP4",
+          "video_title": "GX010408",
+          "colony_id": "57",
+          "video_date": "10/24/25",
+          "quadrant": "NE",
+          "ground_truth_in": 38,
+          "predicted_in": 7,
+          "in_error": -31,
+          "in_abs_error": 31,
+          "ground_truth_out": 36,
+          "predicted_out": 4,
+          "out_error": -32,
+          "out_abs_error": 32,
+          "total_abs_error": 63,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_57/GX010408.MP4",
+          "video_title": "GX010408",
+          "colony_id": "57",
+          "video_date": "10/24/25",
+          "quadrant": "SE",
+          "ground_truth_in": 38,
+          "predicted_in": 12,
+          "in_error": -26,
+          "in_abs_error": 26,
+          "ground_truth_out": 41,
+          "predicted_out": 8,
+          "out_error": -33,
+          "out_abs_error": 33,
+          "total_abs_error": 59,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_57/GX010408.MP4",
+          "video_title": "GX010408",
+          "colony_id": "57",
+          "video_date": "10/24/25",
+          "quadrant": "SW",
+          "ground_truth_in": 5,
+          "predicted_in": 1,
+          "in_error": -4,
+          "in_abs_error": 4,
+          "ground_truth_out": 5,
+          "predicted_out": 5,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 4,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_57/GX010408.MP4",
+          "video_title": "GX010408",
+          "colony_id": "57",
+          "video_date": "10/24/25",
+          "quadrant": "NW",
+          "ground_truth_in": 17,
+          "predicted_in": 18,
+          "in_error": 1,
+          "in_abs_error": 1,
+          "ground_truth_out": 16,
+          "predicted_out": 16,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 1,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010408_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_24_2025_57/GX010410.MP4",
+      "video_title": "GX010410",
+      "colony_id": "57",
+      "video_date": "10/24/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010410_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 9,
+          "exit": 11
+        },
+        "SE": {
+          "enter": 10,
+          "exit": 10
+        },
+        "SW": {
+          "enter": 5,
+          "exit": 8
+        },
+        "NW": {
+          "enter": 16,
+          "exit": 12
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_24_2025_57/GX010410.MP4",
+          "video_title": "GX010410",
+          "colony_id": "57",
+          "video_date": "10/24/25",
+          "quadrant": "NE",
+          "ground_truth_in": 9,
+          "predicted_in": 7,
+          "in_error": -2,
+          "in_abs_error": 2,
+          "ground_truth_out": 11,
+          "predicted_out": 6,
+          "out_error": -5,
+          "out_abs_error": 5,
+          "total_abs_error": 7,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_57/GX010410.MP4",
+          "video_title": "GX010410",
+          "colony_id": "57",
+          "video_date": "10/24/25",
+          "quadrant": "SE",
+          "ground_truth_in": 10,
+          "predicted_in": 9,
+          "in_error": -1,
+          "in_abs_error": 1,
+          "ground_truth_out": 10,
+          "predicted_out": 8,
+          "out_error": -2,
+          "out_abs_error": 2,
+          "total_abs_error": 3,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_57/GX010410.MP4",
+          "video_title": "GX010410",
+          "colony_id": "57",
+          "video_date": "10/24/25",
+          "quadrant": "SW",
+          "ground_truth_in": 5,
+          "predicted_in": 2,
+          "in_error": -3,
+          "in_abs_error": 3,
+          "ground_truth_out": 8,
+          "predicted_out": 3,
+          "out_error": -5,
+          "out_abs_error": 5,
+          "total_abs_error": 8,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_57/GX010410.MP4",
+          "video_title": "GX010410",
+          "colony_id": "57",
+          "video_date": "10/24/25",
+          "quadrant": "NW",
+          "ground_truth_in": 16,
+          "predicted_in": 9,
+          "in_error": -7,
+          "in_abs_error": 7,
+          "ground_truth_out": 12,
+          "predicted_out": 4,
+          "out_error": -8,
+          "out_abs_error": 8,
+          "total_abs_error": 15,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010410_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_24_2025_57/GX010412.MP4",
+      "video_title": "GX010412",
+      "colony_id": "57",
+      "video_date": "10/24/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010412_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 5,
+          "exit": 5
+        },
+        "SE": {
+          "enter": 0,
+          "exit": 0
+        },
+        "SW": {
+          "enter": 0,
+          "exit": 0
+        },
+        "NW": {
+          "enter": 0,
+          "exit": 0
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_24_2025_57/GX010412.MP4",
+          "video_title": "GX010412",
+          "colony_id": "57",
+          "video_date": "10/24/25",
+          "quadrant": "NE",
+          "ground_truth_in": 5,
+          "predicted_in": 3,
+          "in_error": -2,
+          "in_abs_error": 2,
+          "ground_truth_out": 5,
+          "predicted_out": 3,
+          "out_error": -2,
+          "out_abs_error": 2,
+          "total_abs_error": 4,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_57/GX010412.MP4",
+          "video_title": "GX010412",
+          "colony_id": "57",
+          "video_date": "10/24/25",
+          "quadrant": "SE",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "10_24_2025_57/GX010412.MP4",
+          "video_title": "GX010412",
+          "colony_id": "57",
+          "video_date": "10/24/25",
+          "quadrant": "SW",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "10_24_2025_57/GX010412.MP4",
+          "video_title": "GX010412",
+          "colony_id": "57",
+          "video_date": "10/24/25",
+          "quadrant": "NW",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010412_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_24_2025_58/GX010444.MP4",
+      "video_title": "GX010444",
+      "colony_id": "58",
+      "video_date": "10/24/2025",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010444_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 10,
+          "exit": 14
+        },
+        "SE": {
+          "enter": 15,
+          "exit": 11
+        },
+        "SW": {
+          "enter": 12,
+          "exit": 11
+        },
+        "NW": {
+          "enter": 7,
+          "exit": 6
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_24_2025_58/GX010444.MP4",
+          "video_title": "GX010444",
+          "colony_id": "58",
+          "video_date": "10/24/2025",
+          "quadrant": "NE",
+          "ground_truth_in": 10,
+          "predicted_in": 31,
+          "in_error": 21,
+          "in_abs_error": 21,
+          "ground_truth_out": 14,
+          "predicted_out": 34,
+          "out_error": 20,
+          "out_abs_error": 20,
+          "total_abs_error": 41,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_58/GX010444.MP4",
+          "video_title": "GX010444",
+          "colony_id": "58",
+          "video_date": "10/24/2025",
+          "quadrant": "SE",
+          "ground_truth_in": 15,
+          "predicted_in": 34,
+          "in_error": 19,
+          "in_abs_error": 19,
+          "ground_truth_out": 11,
+          "predicted_out": 28,
+          "out_error": 17,
+          "out_abs_error": 17,
+          "total_abs_error": 36,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_58/GX010444.MP4",
+          "video_title": "GX010444",
+          "colony_id": "58",
+          "video_date": "10/24/2025",
+          "quadrant": "SW",
+          "ground_truth_in": 12,
+          "predicted_in": 160,
+          "in_error": 148,
+          "in_abs_error": 148,
+          "ground_truth_out": 11,
+          "predicted_out": 150,
+          "out_error": 139,
+          "out_abs_error": 139,
+          "total_abs_error": 287,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_58/GX010444.MP4",
+          "video_title": "GX010444",
+          "colony_id": "58",
+          "video_date": "10/24/2025",
+          "quadrant": "NW",
+          "ground_truth_in": 7,
+          "predicted_in": 120,
+          "in_error": 113,
+          "in_abs_error": 113,
+          "ground_truth_out": 6,
+          "predicted_out": 124,
+          "out_error": 118,
+          "out_abs_error": 118,
+          "total_abs_error": 231,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010444_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_24_2025_58/GX010445.MP4",
+      "video_title": "GX010445",
+      "colony_id": "58",
+      "video_date": "10/24/2025",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010445_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 8,
+          "exit": 8
+        },
+        "SE": {
+          "enter": 9,
+          "exit": 5
+        },
+        "SW": {
+          "enter": 3,
+          "exit": 5
+        },
+        "NW": {
+          "enter": 2,
+          "exit": 1
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_24_2025_58/GX010445.MP4",
+          "video_title": "GX010445",
+          "colony_id": "58",
+          "video_date": "10/24/2025",
+          "quadrant": "NE",
+          "ground_truth_in": 8,
+          "predicted_in": 24,
+          "in_error": 16,
+          "in_abs_error": 16,
+          "ground_truth_out": 8,
+          "predicted_out": 24,
+          "out_error": 16,
+          "out_abs_error": 16,
+          "total_abs_error": 32,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_58/GX010445.MP4",
+          "video_title": "GX010445",
+          "colony_id": "58",
+          "video_date": "10/24/2025",
+          "quadrant": "SE",
+          "ground_truth_in": 9,
+          "predicted_in": 145,
+          "in_error": 136,
+          "in_abs_error": 136,
+          "ground_truth_out": 5,
+          "predicted_out": 123,
+          "out_error": 118,
+          "out_abs_error": 118,
+          "total_abs_error": 254,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_58/GX010445.MP4",
+          "video_title": "GX010445",
+          "colony_id": "58",
+          "video_date": "10/24/2025",
+          "quadrant": "SW",
+          "ground_truth_in": 3,
+          "predicted_in": 73,
+          "in_error": 70,
+          "in_abs_error": 70,
+          "ground_truth_out": 5,
+          "predicted_out": 80,
+          "out_error": 75,
+          "out_abs_error": 75,
+          "total_abs_error": 145,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_58/GX010445.MP4",
+          "video_title": "GX010445",
+          "colony_id": "58",
+          "video_date": "10/24/2025",
+          "quadrant": "NW",
+          "ground_truth_in": 2,
+          "predicted_in": 14,
+          "in_error": 12,
+          "in_abs_error": 12,
+          "ground_truth_out": 1,
+          "predicted_out": 9,
+          "out_error": 8,
+          "out_abs_error": 8,
+          "total_abs_error": 20,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010445_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_24_2025_58/GX010446.MP4",
+      "video_title": "GX010446",
+      "colony_id": "58",
+      "video_date": "10/24/2025",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010446_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 0,
+          "exit": 0
+        },
+        "SE": {
+          "enter": 3,
+          "exit": 1
+        },
+        "SW": {
+          "enter": 0,
+          "exit": 0
+        },
+        "NW": {
+          "enter": 0,
+          "exit": 0
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_24_2025_58/GX010446.MP4",
+          "video_title": "GX010446",
+          "colony_id": "58",
+          "video_date": "10/24/2025",
+          "quadrant": "NE",
+          "ground_truth_in": 0,
+          "predicted_in": 1,
+          "in_error": 1,
+          "in_abs_error": 1,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 1,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_58/GX010446.MP4",
+          "video_title": "GX010446",
+          "colony_id": "58",
+          "video_date": "10/24/2025",
+          "quadrant": "SE",
+          "ground_truth_in": 3,
+          "predicted_in": 2,
+          "in_error": -1,
+          "in_abs_error": 1,
+          "ground_truth_out": 1,
+          "predicted_out": 1,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 1,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_58/GX010446.MP4",
+          "video_title": "GX010446",
+          "colony_id": "58",
+          "video_date": "10/24/2025",
+          "quadrant": "SW",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "10_24_2025_58/GX010446.MP4",
+          "video_title": "GX010446",
+          "colony_id": "58",
+          "video_date": "10/24/2025",
+          "quadrant": "NW",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010446_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_24_2025_59/GX010716.MP4",
+      "video_title": "GX010716",
+      "colony_id": "59",
+      "video_date": "10/24/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010716_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 0,
+          "exit": 0
+        },
+        "SE": {
+          "enter": 0,
+          "exit": 0
+        },
+        "SW": {
+          "enter": 1,
+          "exit": 0
+        },
+        "NW": {
+          "enter": 0,
+          "exit": 0
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_24_2025_59/GX010716.MP4",
+          "video_title": "GX010716",
+          "colony_id": "59",
+          "video_date": "10/24/25",
+          "quadrant": "NE",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "10_24_2025_59/GX010716.MP4",
+          "video_title": "GX010716",
+          "colony_id": "59",
+          "video_date": "10/24/25",
+          "quadrant": "SE",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "10_24_2025_59/GX010716.MP4",
+          "video_title": "GX010716",
+          "colony_id": "59",
+          "video_date": "10/24/25",
+          "quadrant": "SW",
+          "ground_truth_in": 1,
+          "predicted_in": 0,
+          "in_error": -1,
+          "in_abs_error": 1,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 1,
+          "exact_match": 0
+        },
+        {
+          "video": "10_24_2025_59/GX010716.MP4",
+          "video_title": "GX010716",
+          "colony_id": "59",
+          "video_date": "10/24/25",
+          "quadrant": "NW",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010716_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_24_2025_59/GX010717.MP4",
+      "video_title": "GX010717",
+      "colony_id": "59",
+      "video_date": "10/24/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010717_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 0,
+          "exit": 0
+        },
+        "SE": {
+          "enter": 1,
+          "exit": 0
+        },
+        "SW": {
+          "enter": 1,
+          "exit": 0
+        },
+        "NW": {
+          "enter": 0,
+          "exit": 0
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_24_2025_59/GX010717.MP4",
+          "video_title": "GX010717",
+          "colony_id": "59",
+          "video_date": "10/24/25",
+          "quadrant": "NE",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "10_24_2025_59/GX010717.MP4",
+          "video_title": "GX010717",
+          "colony_id": "59",
+          "video_date": "10/24/25",
+          "quadrant": "SE",
+          "ground_truth_in": 1,
+          "predicted_in": 1,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "10_24_2025_59/GX010717.MP4",
+          "video_title": "GX010717",
+          "colony_id": "59",
+          "video_date": "10/24/25",
+          "quadrant": "SW",
+          "ground_truth_in": 1,
+          "predicted_in": 1,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "10_24_2025_59/GX010717.MP4",
+          "video_title": "GX010717",
+          "colony_id": "59",
+          "video_date": "10/24/25",
+          "quadrant": "NW",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010717_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_9_2025_17/GX010287.MP4",
+      "video_title": "GX010287",
+      "colony_id": "17",
+      "video_date": "10/9/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010287_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 7,
+          "exit": 9
+        },
+        "SE": {
+          "enter": 4,
+          "exit": 5
+        },
+        "SW": {
+          "enter": 5,
+          "exit": 13
+        },
+        "NW": {
+          "enter": 18,
+          "exit": 12
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_9_2025_17/GX010287.MP4",
+          "video_title": "GX010287",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "NE",
+          "ground_truth_in": 7,
+          "predicted_in": 5,
+          "in_error": -2,
+          "in_abs_error": 2,
+          "ground_truth_out": 9,
+          "predicted_out": 6,
+          "out_error": -3,
+          "out_abs_error": 3,
+          "total_abs_error": 5,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_17/GX010287.MP4",
+          "video_title": "GX010287",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "SE",
+          "ground_truth_in": 4,
+          "predicted_in": 4,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 5,
+          "predicted_out": 4,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 1,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_17/GX010287.MP4",
+          "video_title": "GX010287",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "SW",
+          "ground_truth_in": 5,
+          "predicted_in": 8,
+          "in_error": 3,
+          "in_abs_error": 3,
+          "ground_truth_out": 13,
+          "predicted_out": 13,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 3,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_17/GX010287.MP4",
+          "video_title": "GX010287",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "NW",
+          "ground_truth_in": 18,
+          "predicted_in": 15,
+          "in_error": -3,
+          "in_abs_error": 3,
+          "ground_truth_out": 12,
+          "predicted_out": 9,
+          "out_error": -3,
+          "out_abs_error": 3,
+          "total_abs_error": 6,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010287_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_9_2025_17/GX010288.MP4",
+      "video_title": "GX010288",
+      "colony_id": "17",
+      "video_date": "10/9/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010288_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 15,
+          "exit": 21
+        },
+        "SE": {
+          "enter": 2,
+          "exit": 2
+        },
+        "SW": {
+          "enter": 3,
+          "exit": 1
+        },
+        "NW": {
+          "enter": 19,
+          "exit": 7
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_9_2025_17/GX010288.MP4",
+          "video_title": "GX010288",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "NE",
+          "ground_truth_in": 15,
+          "predicted_in": 10,
+          "in_error": -5,
+          "in_abs_error": 5,
+          "ground_truth_out": 21,
+          "predicted_out": 22,
+          "out_error": 1,
+          "out_abs_error": 1,
+          "total_abs_error": 6,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_17/GX010288.MP4",
+          "video_title": "GX010288",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "SE",
+          "ground_truth_in": 2,
+          "predicted_in": 1,
+          "in_error": -1,
+          "in_abs_error": 1,
+          "ground_truth_out": 2,
+          "predicted_out": 2,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 1,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_17/GX010288.MP4",
+          "video_title": "GX010288",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "SW",
+          "ground_truth_in": 3,
+          "predicted_in": 1,
+          "in_error": -2,
+          "in_abs_error": 2,
+          "ground_truth_out": 1,
+          "predicted_out": 0,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 3,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_17/GX010288.MP4",
+          "video_title": "GX010288",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "NW",
+          "ground_truth_in": 19,
+          "predicted_in": 8,
+          "in_error": -11,
+          "in_abs_error": 11,
+          "ground_truth_out": 7,
+          "predicted_out": 1,
+          "out_error": -6,
+          "out_abs_error": 6,
+          "total_abs_error": 17,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010288_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_9_2025_17/GX010289.MP4",
+      "video_title": "GX010289",
+      "colony_id": "17",
+      "video_date": "10/9/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010289_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 16,
+          "exit": 26
+        },
+        "SE": {
+          "enter": 3,
+          "exit": 6
+        },
+        "SW": {
+          "enter": 5,
+          "exit": 2
+        },
+        "NW": {
+          "enter": 14,
+          "exit": 5
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_9_2025_17/GX010289.MP4",
+          "video_title": "GX010289",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "NE",
+          "ground_truth_in": 16,
+          "predicted_in": 19,
+          "in_error": 3,
+          "in_abs_error": 3,
+          "ground_truth_out": 26,
+          "predicted_out": 23,
+          "out_error": -3,
+          "out_abs_error": 3,
+          "total_abs_error": 6,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_17/GX010289.MP4",
+          "video_title": "GX010289",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "SE",
+          "ground_truth_in": 3,
+          "predicted_in": 3,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 6,
+          "predicted_out": 6,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "10_9_2025_17/GX010289.MP4",
+          "video_title": "GX010289",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "SW",
+          "ground_truth_in": 5,
+          "predicted_in": 2,
+          "in_error": -3,
+          "in_abs_error": 3,
+          "ground_truth_out": 2,
+          "predicted_out": 1,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 4,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_17/GX010289.MP4",
+          "video_title": "GX010289",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "NW",
+          "ground_truth_in": 14,
+          "predicted_in": 14,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 5,
+          "predicted_out": 5,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010289_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_9_2025_17/GX010290.MP4",
+      "video_title": "GX010290",
+      "colony_id": "17",
+      "video_date": "10/9/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010290_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 25,
+          "exit": 56
+        },
+        "SE": {
+          "enter": 4,
+          "exit": 2
+        },
+        "SW": {
+          "enter": 2,
+          "exit": 3
+        },
+        "NW": {
+          "enter": 30,
+          "exit": 10
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_9_2025_17/GX010290.MP4",
+          "video_title": "GX010290",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "NE",
+          "ground_truth_in": 25,
+          "predicted_in": 16,
+          "in_error": -9,
+          "in_abs_error": 9,
+          "ground_truth_out": 56,
+          "predicted_out": 27,
+          "out_error": -29,
+          "out_abs_error": 29,
+          "total_abs_error": 38,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_17/GX010290.MP4",
+          "video_title": "GX010290",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "SE",
+          "ground_truth_in": 4,
+          "predicted_in": 1,
+          "in_error": -3,
+          "in_abs_error": 3,
+          "ground_truth_out": 2,
+          "predicted_out": 2,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 3,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_17/GX010290.MP4",
+          "video_title": "GX010290",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "SW",
+          "ground_truth_in": 2,
+          "predicted_in": 1,
+          "in_error": -1,
+          "in_abs_error": 1,
+          "ground_truth_out": 3,
+          "predicted_out": 1,
+          "out_error": -2,
+          "out_abs_error": 2,
+          "total_abs_error": 3,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_17/GX010290.MP4",
+          "video_title": "GX010290",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "NW",
+          "ground_truth_in": 30,
+          "predicted_in": 15,
+          "in_error": -15,
+          "in_abs_error": 15,
+          "ground_truth_out": 10,
+          "predicted_out": 6,
+          "out_error": -4,
+          "out_abs_error": 4,
+          "total_abs_error": 19,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010290_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_9_2025_17/GX010291.MP4",
+      "video_title": "GX010291",
+      "colony_id": "17",
+      "video_date": "10/9/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010291_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 15,
+          "exit": 40
+        },
+        "SE": {
+          "enter": 4,
+          "exit": 4
+        },
+        "SW": {
+          "enter": 4,
+          "exit": 2
+        },
+        "NW": {
+          "enter": 25,
+          "exit": 5
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_9_2025_17/GX010291.MP4",
+          "video_title": "GX010291",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "NE",
+          "ground_truth_in": 15,
+          "predicted_in": 11,
+          "in_error": -4,
+          "in_abs_error": 4,
+          "ground_truth_out": 40,
+          "predicted_out": 17,
+          "out_error": -23,
+          "out_abs_error": 23,
+          "total_abs_error": 27,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_17/GX010291.MP4",
+          "video_title": "GX010291",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "SE",
+          "ground_truth_in": 4,
+          "predicted_in": 2,
+          "in_error": -2,
+          "in_abs_error": 2,
+          "ground_truth_out": 4,
+          "predicted_out": 1,
+          "out_error": -3,
+          "out_abs_error": 3,
+          "total_abs_error": 5,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_17/GX010291.MP4",
+          "video_title": "GX010291",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "SW",
+          "ground_truth_in": 4,
+          "predicted_in": 0,
+          "in_error": -4,
+          "in_abs_error": 4,
+          "ground_truth_out": 2,
+          "predicted_out": 1,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 5,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_17/GX010291.MP4",
+          "video_title": "GX010291",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "NW",
+          "ground_truth_in": 25,
+          "predicted_in": 15,
+          "in_error": -10,
+          "in_abs_error": 10,
+          "ground_truth_out": 5,
+          "predicted_out": 4,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 11,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010291_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_9_2025_17/GX010292.MP4",
+      "video_title": "GX010292",
+      "colony_id": "17",
+      "video_date": "10/9/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010292_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 15,
+          "exit": 31
+        },
+        "SE": {
+          "enter": 4,
+          "exit": 0
+        },
+        "SW": {
+          "enter": 1,
+          "exit": 1
+        },
+        "NW": {
+          "enter": 21,
+          "exit": 4
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_9_2025_17/GX010292.MP4",
+          "video_title": "GX010292",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "NE",
+          "ground_truth_in": 15,
+          "predicted_in": 8,
+          "in_error": -7,
+          "in_abs_error": 7,
+          "ground_truth_out": 31,
+          "predicted_out": 14,
+          "out_error": -17,
+          "out_abs_error": 17,
+          "total_abs_error": 24,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_17/GX010292.MP4",
+          "video_title": "GX010292",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "SE",
+          "ground_truth_in": 4,
+          "predicted_in": 0,
+          "in_error": -4,
+          "in_abs_error": 4,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 4,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_17/GX010292.MP4",
+          "video_title": "GX010292",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "SW",
+          "ground_truth_in": 1,
+          "predicted_in": 0,
+          "in_error": -1,
+          "in_abs_error": 1,
+          "ground_truth_out": 1,
+          "predicted_out": 0,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 2,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_17/GX010292.MP4",
+          "video_title": "GX010292",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "NW",
+          "ground_truth_in": 21,
+          "predicted_in": 19,
+          "in_error": -2,
+          "in_abs_error": 2,
+          "ground_truth_out": 4,
+          "predicted_out": 2,
+          "out_error": -2,
+          "out_abs_error": 2,
+          "total_abs_error": 4,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010292_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_9_2025_17/GX010293.MP4",
+      "video_title": "GX010293",
+      "colony_id": "17",
+      "video_date": "10/9/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010293_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 9,
+          "exit": 8
+        },
+        "SE": {
+          "enter": 0,
+          "exit": 0
+        },
+        "SW": {
+          "enter": 0,
+          "exit": 0
+        },
+        "NW": {
+          "enter": 6,
+          "exit": 1
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_9_2025_17/GX010293.MP4",
+          "video_title": "GX010293",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "NE",
+          "ground_truth_in": 9,
+          "predicted_in": 8,
+          "in_error": -1,
+          "in_abs_error": 1,
+          "ground_truth_out": 8,
+          "predicted_out": 9,
+          "out_error": 1,
+          "out_abs_error": 1,
+          "total_abs_error": 2,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_17/GX010293.MP4",
+          "video_title": "GX010293",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "SE",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "10_9_2025_17/GX010293.MP4",
+          "video_title": "GX010293",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "SW",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "10_9_2025_17/GX010293.MP4",
+          "video_title": "GX010293",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "NW",
+          "ground_truth_in": 6,
+          "predicted_in": 6,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 1,
+          "predicted_out": 0,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 1,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010293_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_9_2025_17/GX010294.MP4",
+      "video_title": "GX010294",
+      "colony_id": "17",
+      "video_date": "10/9/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010294_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 1,
+          "exit": 0
+        },
+        "SE": {
+          "enter": 0,
+          "exit": 0
+        },
+        "SW": {
+          "enter": 0,
+          "exit": 0
+        },
+        "NW": {
+          "enter": 0,
+          "exit": 0
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_9_2025_17/GX010294.MP4",
+          "video_title": "GX010294",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "NE",
+          "ground_truth_in": 1,
+          "predicted_in": 1,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "10_9_2025_17/GX010294.MP4",
+          "video_title": "GX010294",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "SE",
+          "ground_truth_in": 0,
+          "predicted_in": 1,
+          "in_error": 1,
+          "in_abs_error": 1,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 1,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_17/GX010294.MP4",
+          "video_title": "GX010294",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "SW",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "10_9_2025_17/GX010294.MP4",
+          "video_title": "GX010294",
+          "colony_id": "17",
+          "video_date": "10/9/25",
+          "quadrant": "NW",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010294_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_9_2025_57/GX010304.MP4",
+      "video_title": "GX010304",
+      "colony_id": "57",
+      "video_date": "10/9/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010304_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 1,
+          "exit": 1
+        },
+        "SE": {
+          "enter": 6,
+          "exit": 6
+        },
+        "SW": {
+          "enter": 5,
+          "exit": 5
+        },
+        "NW": {
+          "enter": 0,
+          "exit": 0
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_9_2025_57/GX010304.MP4",
+          "video_title": "GX010304",
+          "colony_id": "57",
+          "video_date": "10/9/25",
+          "quadrant": "NE",
+          "ground_truth_in": 1,
+          "predicted_in": 1,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 1,
+          "predicted_out": 0,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 1,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_57/GX010304.MP4",
+          "video_title": "GX010304",
+          "colony_id": "57",
+          "video_date": "10/9/25",
+          "quadrant": "SE",
+          "ground_truth_in": 6,
+          "predicted_in": 7,
+          "in_error": 1,
+          "in_abs_error": 1,
+          "ground_truth_out": 6,
+          "predicted_out": 4,
+          "out_error": -2,
+          "out_abs_error": 2,
+          "total_abs_error": 3,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_57/GX010304.MP4",
+          "video_title": "GX010304",
+          "colony_id": "57",
+          "video_date": "10/9/25",
+          "quadrant": "SW",
+          "ground_truth_in": 5,
+          "predicted_in": 5,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 5,
+          "predicted_out": 3,
+          "out_error": -2,
+          "out_abs_error": 2,
+          "total_abs_error": 2,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_57/GX010304.MP4",
+          "video_title": "GX010304",
+          "colony_id": "57",
+          "video_date": "10/9/25",
+          "quadrant": "NW",
+          "ground_truth_in": 0,
+          "predicted_in": 1,
+          "in_error": 1,
+          "in_abs_error": 1,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 1,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010304_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_9_2025_57/GX010305.MP4",
+      "video_title": "GX010305",
+      "colony_id": "57",
+      "video_date": "10/9/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010305_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 6,
+          "exit": 12
+        },
+        "SE": {
+          "enter": 41,
+          "exit": 35
+        },
+        "SW": {
+          "enter": 7,
+          "exit": 14
+        },
+        "NW": {
+          "enter": 8,
+          "exit": 9
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_9_2025_57/GX010305.MP4",
+          "video_title": "GX010305",
+          "colony_id": "57",
+          "video_date": "10/9/25",
+          "quadrant": "NE",
+          "ground_truth_in": 6,
+          "predicted_in": 6,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 12,
+          "predicted_out": 10,
+          "out_error": -2,
+          "out_abs_error": 2,
+          "total_abs_error": 2,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_57/GX010305.MP4",
+          "video_title": "GX010305",
+          "colony_id": "57",
+          "video_date": "10/9/25",
+          "quadrant": "SE",
+          "ground_truth_in": 41,
+          "predicted_in": 33,
+          "in_error": -8,
+          "in_abs_error": 8,
+          "ground_truth_out": 35,
+          "predicted_out": 29,
+          "out_error": -6,
+          "out_abs_error": 6,
+          "total_abs_error": 14,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_57/GX010305.MP4",
+          "video_title": "GX010305",
+          "colony_id": "57",
+          "video_date": "10/9/25",
+          "quadrant": "SW",
+          "ground_truth_in": 7,
+          "predicted_in": 6,
+          "in_error": -1,
+          "in_abs_error": 1,
+          "ground_truth_out": 14,
+          "predicted_out": 13,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 2,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_57/GX010305.MP4",
+          "video_title": "GX010305",
+          "colony_id": "57",
+          "video_date": "10/9/25",
+          "quadrant": "NW",
+          "ground_truth_in": 8,
+          "predicted_in": 7,
+          "in_error": -1,
+          "in_abs_error": 1,
+          "ground_truth_out": 9,
+          "predicted_out": 8,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 2,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010305_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_9_2025_57/GX010306.MP4",
+      "video_title": "GX010306",
+      "colony_id": "57",
+      "video_date": "10/9/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010306_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 8,
+          "exit": 9
+        },
+        "SE": {
+          "enter": 43,
+          "exit": 38
+        },
+        "SW": {
+          "enter": 10,
+          "exit": 11
+        },
+        "NW": {
+          "enter": 11,
+          "exit": 13
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_9_2025_57/GX010306.MP4",
+          "video_title": "GX010306",
+          "colony_id": "57",
+          "video_date": "10/9/25",
+          "quadrant": "NE",
+          "ground_truth_in": 8,
+          "predicted_in": 4,
+          "in_error": -4,
+          "in_abs_error": 4,
+          "ground_truth_out": 9,
+          "predicted_out": 5,
+          "out_error": -4,
+          "out_abs_error": 4,
+          "total_abs_error": 8,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_57/GX010306.MP4",
+          "video_title": "GX010306",
+          "colony_id": "57",
+          "video_date": "10/9/25",
+          "quadrant": "SE",
+          "ground_truth_in": 43,
+          "predicted_in": 23,
+          "in_error": -20,
+          "in_abs_error": 20,
+          "ground_truth_out": 38,
+          "predicted_out": 21,
+          "out_error": -17,
+          "out_abs_error": 17,
+          "total_abs_error": 37,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_57/GX010306.MP4",
+          "video_title": "GX010306",
+          "colony_id": "57",
+          "video_date": "10/9/25",
+          "quadrant": "SW",
+          "ground_truth_in": 10,
+          "predicted_in": 8,
+          "in_error": -2,
+          "in_abs_error": 2,
+          "ground_truth_out": 11,
+          "predicted_out": 9,
+          "out_error": -2,
+          "out_abs_error": 2,
+          "total_abs_error": 4,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_57/GX010306.MP4",
+          "video_title": "GX010306",
+          "colony_id": "57",
+          "video_date": "10/9/25",
+          "quadrant": "NW",
+          "ground_truth_in": 11,
+          "predicted_in": 5,
+          "in_error": -6,
+          "in_abs_error": 6,
+          "ground_truth_out": 13,
+          "predicted_out": 12,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 7,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010306_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_9_2025_57/GX010307.MP4",
+      "video_title": "GX010307",
+      "colony_id": "57",
+      "video_date": "10/9/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010307_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 4,
+          "exit": 5
+        },
+        "SE": {
+          "enter": 9,
+          "exit": 6
+        },
+        "SW": {
+          "enter": 6,
+          "exit": 4
+        },
+        "NW": {
+          "enter": 4,
+          "exit": 4
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_9_2025_57/GX010307.MP4",
+          "video_title": "GX010307",
+          "colony_id": "57",
+          "video_date": "10/9/25",
+          "quadrant": "NE",
+          "ground_truth_in": 4,
+          "predicted_in": 3,
+          "in_error": -1,
+          "in_abs_error": 1,
+          "ground_truth_out": 5,
+          "predicted_out": 5,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 1,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_57/GX010307.MP4",
+          "video_title": "GX010307",
+          "colony_id": "57",
+          "video_date": "10/9/25",
+          "quadrant": "SE",
+          "ground_truth_in": 9,
+          "predicted_in": 8,
+          "in_error": -1,
+          "in_abs_error": 1,
+          "ground_truth_out": 6,
+          "predicted_out": 4,
+          "out_error": -2,
+          "out_abs_error": 2,
+          "total_abs_error": 3,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_57/GX010307.MP4",
+          "video_title": "GX010307",
+          "colony_id": "57",
+          "video_date": "10/9/25",
+          "quadrant": "SW",
+          "ground_truth_in": 6,
+          "predicted_in": 6,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 4,
+          "predicted_out": 4,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "10_9_2025_57/GX010307.MP4",
+          "video_title": "GX010307",
+          "colony_id": "57",
+          "video_date": "10/9/25",
+          "quadrant": "NW",
+          "ground_truth_in": 4,
+          "predicted_in": 1,
+          "in_error": -3,
+          "in_abs_error": 3,
+          "ground_truth_out": 4,
+          "predicted_out": 3,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 4,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010307_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_9_2025_57/GX010308.MP4",
+      "video_title": "GX010308",
+      "colony_id": "57",
+      "video_date": "10/9/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010308_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 1,
+          "exit": 2
+        },
+        "SE": {
+          "enter": 0,
+          "exit": 0
+        },
+        "SW": {
+          "enter": 2,
+          "exit": 2
+        },
+        "NW": {
+          "enter": 3,
+          "exit": 1
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_9_2025_57/GX010308.MP4",
+          "video_title": "GX010308",
+          "colony_id": "57",
+          "video_date": "10/9/25",
+          "quadrant": "NE",
+          "ground_truth_in": 1,
+          "predicted_in": 0,
+          "in_error": -1,
+          "in_abs_error": 1,
+          "ground_truth_out": 2,
+          "predicted_out": 0,
+          "out_error": -2,
+          "out_abs_error": 2,
+          "total_abs_error": 3,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_57/GX010308.MP4",
+          "video_title": "GX010308",
+          "colony_id": "57",
+          "video_date": "10/9/25",
+          "quadrant": "SE",
+          "ground_truth_in": 0,
+          "predicted_in": 1,
+          "in_error": 1,
+          "in_abs_error": 1,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 1,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_57/GX010308.MP4",
+          "video_title": "GX010308",
+          "colony_id": "57",
+          "video_date": "10/9/25",
+          "quadrant": "SW",
+          "ground_truth_in": 2,
+          "predicted_in": 1,
+          "in_error": -1,
+          "in_abs_error": 1,
+          "ground_truth_out": 2,
+          "predicted_out": 1,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 2,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_57/GX010308.MP4",
+          "video_title": "GX010308",
+          "colony_id": "57",
+          "video_date": "10/9/25",
+          "quadrant": "NW",
+          "ground_truth_in": 3,
+          "predicted_in": 0,
+          "in_error": -3,
+          "in_abs_error": 3,
+          "ground_truth_out": 1,
+          "predicted_out": 1,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 3,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010308_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_9_2025_58/GX010340.MP4",
+      "video_title": "GX010340",
+      "colony_id": "58",
+      "video_date": "10/9/2025",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010340_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 14,
+          "exit": 11
+        },
+        "SE": {
+          "enter": 8,
+          "exit": 8
+        },
+        "SW": {
+          "enter": 4,
+          "exit": 2
+        },
+        "NW": {
+          "enter": 18,
+          "exit": 22
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_9_2025_58/GX010340.MP4",
+          "video_title": "GX010340",
+          "colony_id": "58",
+          "video_date": "10/9/2025",
+          "quadrant": "NE",
+          "ground_truth_in": 14,
+          "predicted_in": 10,
+          "in_error": -4,
+          "in_abs_error": 4,
+          "ground_truth_out": 11,
+          "predicted_out": 7,
+          "out_error": -4,
+          "out_abs_error": 4,
+          "total_abs_error": 8,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_58/GX010340.MP4",
+          "video_title": "GX010340",
+          "colony_id": "58",
+          "video_date": "10/9/2025",
+          "quadrant": "SE",
+          "ground_truth_in": 8,
+          "predicted_in": 5,
+          "in_error": -3,
+          "in_abs_error": 3,
+          "ground_truth_out": 8,
+          "predicted_out": 6,
+          "out_error": -2,
+          "out_abs_error": 2,
+          "total_abs_error": 5,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_58/GX010340.MP4",
+          "video_title": "GX010340",
+          "colony_id": "58",
+          "video_date": "10/9/2025",
+          "quadrant": "SW",
+          "ground_truth_in": 4,
+          "predicted_in": 2,
+          "in_error": -2,
+          "in_abs_error": 2,
+          "ground_truth_out": 2,
+          "predicted_out": 2,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 2,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_58/GX010340.MP4",
+          "video_title": "GX010340",
+          "colony_id": "58",
+          "video_date": "10/9/2025",
+          "quadrant": "NW",
+          "ground_truth_in": 18,
+          "predicted_in": 13,
+          "in_error": -5,
+          "in_abs_error": 5,
+          "ground_truth_out": 22,
+          "predicted_out": 15,
+          "out_error": -7,
+          "out_abs_error": 7,
+          "total_abs_error": 12,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010340_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_9_2025_58/GX010342.MP4",
+      "video_title": "GX010342",
+      "colony_id": "58",
+      "video_date": "10/9/2025",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010342_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 9,
+          "exit": 6
+        },
+        "SE": {
+          "enter": 2,
+          "exit": 1
+        },
+        "SW": {
+          "enter": 0,
+          "exit": 0
+        },
+        "NW": {
+          "enter": 11,
+          "exit": 11
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_9_2025_58/GX010342.MP4",
+          "video_title": "GX010342",
+          "colony_id": "58",
+          "video_date": "10/9/2025",
+          "quadrant": "NE",
+          "ground_truth_in": 9,
+          "predicted_in": 5,
+          "in_error": -4,
+          "in_abs_error": 4,
+          "ground_truth_out": 6,
+          "predicted_out": 0,
+          "out_error": -6,
+          "out_abs_error": 6,
+          "total_abs_error": 10,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_58/GX010342.MP4",
+          "video_title": "GX010342",
+          "colony_id": "58",
+          "video_date": "10/9/2025",
+          "quadrant": "SE",
+          "ground_truth_in": 2,
+          "predicted_in": 0,
+          "in_error": -2,
+          "in_abs_error": 2,
+          "ground_truth_out": 1,
+          "predicted_out": 1,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 2,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_58/GX010342.MP4",
+          "video_title": "GX010342",
+          "colony_id": "58",
+          "video_date": "10/9/2025",
+          "quadrant": "SW",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "10_9_2025_58/GX010342.MP4",
+          "video_title": "GX010342",
+          "colony_id": "58",
+          "video_date": "10/9/2025",
+          "quadrant": "NW",
+          "ground_truth_in": 11,
+          "predicted_in": 5,
+          "in_error": -6,
+          "in_abs_error": 6,
+          "ground_truth_out": 11,
+          "predicted_out": 1,
+          "out_error": -10,
+          "out_abs_error": 10,
+          "total_abs_error": 16,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010342_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "10_9_2025_58/GX010344.MP4",
+      "video_title": "GX010344",
+      "colony_id": "58",
+      "video_date": "10/9/2025",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010344_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 3,
+          "exit": 2
+        },
+        "SE": {
+          "enter": 0,
+          "exit": 1
+        },
+        "SW": {
+          "enter": 1,
+          "exit": 1
+        },
+        "NW": {
+          "enter": 5,
+          "exit": 3
+        }
+      },
+      "comparison": [
+        {
+          "video": "10_9_2025_58/GX010344.MP4",
+          "video_title": "GX010344",
+          "colony_id": "58",
+          "video_date": "10/9/2025",
+          "quadrant": "NE",
+          "ground_truth_in": 3,
+          "predicted_in": 2,
+          "in_error": -1,
+          "in_abs_error": 1,
+          "ground_truth_out": 2,
+          "predicted_out": 1,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 2,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_58/GX010344.MP4",
+          "video_title": "GX010344",
+          "colony_id": "58",
+          "video_date": "10/9/2025",
+          "quadrant": "SE",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 1,
+          "predicted_out": 1,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "10_9_2025_58/GX010344.MP4",
+          "video_title": "GX010344",
+          "colony_id": "58",
+          "video_date": "10/9/2025",
+          "quadrant": "SW",
+          "ground_truth_in": 1,
+          "predicted_in": 1,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 1,
+          "predicted_out": 0,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 1,
+          "exact_match": 0
+        },
+        {
+          "video": "10_9_2025_58/GX010344.MP4",
+          "video_title": "GX010344",
+          "colony_id": "58",
+          "video_date": "10/9/2025",
+          "quadrant": "NW",
+          "ground_truth_in": 5,
+          "predicted_in": 4,
+          "in_error": -1,
+          "in_abs_error": 1,
+          "ground_truth_out": 3,
+          "predicted_out": 2,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 2,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010344_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "11_5_2025_17/GX010452.MP4",
+      "video_title": "GX010452",
+      "colony_id": "17",
+      "video_date": "11/5/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010452_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 3,
+          "exit": 2
+        },
+        "SE": {
+          "enter": 1,
+          "exit": 1
+        },
+        "SW": {
+          "enter": 7,
+          "exit": 7
+        },
+        "NW": {
+          "enter": 10,
+          "exit": 8
+        }
+      },
+      "comparison": [
+        {
+          "video": "11_5_2025_17/GX010452.MP4",
+          "video_title": "GX010452",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "NE",
+          "ground_truth_in": 3,
+          "predicted_in": 3,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 2,
+          "predicted_out": 0,
+          "out_error": -2,
+          "out_abs_error": 2,
+          "total_abs_error": 2,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_17/GX010452.MP4",
+          "video_title": "GX010452",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "SE",
+          "ground_truth_in": 1,
+          "predicted_in": 1,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 1,
+          "predicted_out": 1,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "11_5_2025_17/GX010452.MP4",
+          "video_title": "GX010452",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "SW",
+          "ground_truth_in": 7,
+          "predicted_in": 5,
+          "in_error": -2,
+          "in_abs_error": 2,
+          "ground_truth_out": 7,
+          "predicted_out": 4,
+          "out_error": -3,
+          "out_abs_error": 3,
+          "total_abs_error": 5,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_17/GX010452.MP4",
+          "video_title": "GX010452",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "NW",
+          "ground_truth_in": 10,
+          "predicted_in": 8,
+          "in_error": -2,
+          "in_abs_error": 2,
+          "ground_truth_out": 8,
+          "predicted_out": 5,
+          "out_error": -3,
+          "out_abs_error": 3,
+          "total_abs_error": 5,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010452_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "11_5_2025_17/GX010453.MP4",
+      "video_title": "GX010453",
+      "colony_id": "17",
+      "video_date": "11/5/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010453_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 6,
+          "exit": 3
+        },
+        "SE": {
+          "enter": 5,
+          "exit": 6
+        },
+        "SW": {
+          "enter": 7,
+          "exit": 14
+        },
+        "NW": {
+          "enter": 17,
+          "exit": 13
+        }
+      },
+      "comparison": [
+        {
+          "video": "11_5_2025_17/GX010453.MP4",
+          "video_title": "GX010453",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "NE",
+          "ground_truth_in": 6,
+          "predicted_in": 3,
+          "in_error": -3,
+          "in_abs_error": 3,
+          "ground_truth_out": 3,
+          "predicted_out": 2,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 4,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_17/GX010453.MP4",
+          "video_title": "GX010453",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "SE",
+          "ground_truth_in": 5,
+          "predicted_in": 4,
+          "in_error": -1,
+          "in_abs_error": 1,
+          "ground_truth_out": 6,
+          "predicted_out": 4,
+          "out_error": -2,
+          "out_abs_error": 2,
+          "total_abs_error": 3,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_17/GX010453.MP4",
+          "video_title": "GX010453",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "SW",
+          "ground_truth_in": 7,
+          "predicted_in": 2,
+          "in_error": -5,
+          "in_abs_error": 5,
+          "ground_truth_out": 14,
+          "predicted_out": 10,
+          "out_error": -4,
+          "out_abs_error": 4,
+          "total_abs_error": 9,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_17/GX010453.MP4",
+          "video_title": "GX010453",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "NW",
+          "ground_truth_in": 17,
+          "predicted_in": 13,
+          "in_error": -4,
+          "in_abs_error": 4,
+          "ground_truth_out": 13,
+          "predicted_out": 8,
+          "out_error": -5,
+          "out_abs_error": 5,
+          "total_abs_error": 9,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010453_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "11_5_2025_17/GX010454.MP4",
+      "video_title": "GX010454",
+      "colony_id": "17",
+      "video_date": "11/5/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010454_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 5,
+          "exit": 3
+        },
+        "SE": {
+          "enter": 4,
+          "exit": 7
+        },
+        "SW": {
+          "enter": 10,
+          "exit": 13
+        },
+        "NW": {
+          "enter": 17,
+          "exit": 11
+        }
+      },
+      "comparison": [
+        {
+          "video": "11_5_2025_17/GX010454.MP4",
+          "video_title": "GX010454",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "NE",
+          "ground_truth_in": 5,
+          "predicted_in": 8,
+          "in_error": 3,
+          "in_abs_error": 3,
+          "ground_truth_out": 3,
+          "predicted_out": 2,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 4,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_17/GX010454.MP4",
+          "video_title": "GX010454",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "SE",
+          "ground_truth_in": 4,
+          "predicted_in": 4,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 7,
+          "predicted_out": 5,
+          "out_error": -2,
+          "out_abs_error": 2,
+          "total_abs_error": 2,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_17/GX010454.MP4",
+          "video_title": "GX010454",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "SW",
+          "ground_truth_in": 10,
+          "predicted_in": 3,
+          "in_error": -7,
+          "in_abs_error": 7,
+          "ground_truth_out": 13,
+          "predicted_out": 7,
+          "out_error": -6,
+          "out_abs_error": 6,
+          "total_abs_error": 13,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_17/GX010454.MP4",
+          "video_title": "GX010454",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "NW",
+          "ground_truth_in": 17,
+          "predicted_in": 8,
+          "in_error": -9,
+          "in_abs_error": 9,
+          "ground_truth_out": 11,
+          "predicted_out": 6,
+          "out_error": -5,
+          "out_abs_error": 5,
+          "total_abs_error": 14,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010454_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "11_5_2025_17/GX010455.MP4",
+      "video_title": "GX010455",
+      "colony_id": "17",
+      "video_date": "11/5/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010455_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 0,
+          "exit": 0
+        },
+        "SE": {
+          "enter": 1,
+          "exit": 1
+        },
+        "SW": {
+          "enter": 7,
+          "exit": 7
+        },
+        "NW": {
+          "enter": 4,
+          "exit": 4
+        }
+      },
+      "comparison": [
+        {
+          "video": "11_5_2025_17/GX010455.MP4",
+          "video_title": "GX010455",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "NE",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "11_5_2025_17/GX010455.MP4",
+          "video_title": "GX010455",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "SE",
+          "ground_truth_in": 1,
+          "predicted_in": 2,
+          "in_error": 1,
+          "in_abs_error": 1,
+          "ground_truth_out": 1,
+          "predicted_out": 0,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 2,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_17/GX010455.MP4",
+          "video_title": "GX010455",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "SW",
+          "ground_truth_in": 7,
+          "predicted_in": 0,
+          "in_error": -7,
+          "in_abs_error": 7,
+          "ground_truth_out": 7,
+          "predicted_out": 0,
+          "out_error": -7,
+          "out_abs_error": 7,
+          "total_abs_error": 14,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_17/GX010455.MP4",
+          "video_title": "GX010455",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "NW",
+          "ground_truth_in": 4,
+          "predicted_in": 0,
+          "in_error": -4,
+          "in_abs_error": 4,
+          "ground_truth_out": 4,
+          "predicted_out": 1,
+          "out_error": -3,
+          "out_abs_error": 3,
+          "total_abs_error": 7,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010455_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "11_5_2025_17/GX010456.MP4",
+      "video_title": "GX010456",
+      "colony_id": "17",
+      "video_date": "11/5/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010456_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 2,
+          "exit": 3
+        },
+        "SE": {
+          "enter": 2,
+          "exit": 2
+        },
+        "SW": {
+          "enter": 10,
+          "exit": 19
+        },
+        "NW": {
+          "enter": 12,
+          "exit": 7
+        }
+      },
+      "comparison": [
+        {
+          "video": "11_5_2025_17/GX010456.MP4",
+          "video_title": "GX010456",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "NE",
+          "ground_truth_in": 2,
+          "predicted_in": 3,
+          "in_error": 1,
+          "in_abs_error": 1,
+          "ground_truth_out": 3,
+          "predicted_out": 1,
+          "out_error": -2,
+          "out_abs_error": 2,
+          "total_abs_error": 3,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_17/GX010456.MP4",
+          "video_title": "GX010456",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "SE",
+          "ground_truth_in": 2,
+          "predicted_in": 0,
+          "in_error": -2,
+          "in_abs_error": 2,
+          "ground_truth_out": 2,
+          "predicted_out": 0,
+          "out_error": -2,
+          "out_abs_error": 2,
+          "total_abs_error": 4,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_17/GX010456.MP4",
+          "video_title": "GX010456",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "SW",
+          "ground_truth_in": 10,
+          "predicted_in": 10,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 19,
+          "predicted_out": 10,
+          "out_error": -9,
+          "out_abs_error": 9,
+          "total_abs_error": 9,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_17/GX010456.MP4",
+          "video_title": "GX010456",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "NW",
+          "ground_truth_in": 12,
+          "predicted_in": 14,
+          "in_error": 2,
+          "in_abs_error": 2,
+          "ground_truth_out": 7,
+          "predicted_out": 11,
+          "out_error": 4,
+          "out_abs_error": 4,
+          "total_abs_error": 6,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010456_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "11_5_2025_17/GX010457.MP4",
+      "video_title": "GX010457",
+      "colony_id": "17",
+      "video_date": "11/5/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010457_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 1,
+          "exit": 3
+        },
+        "SE": {
+          "enter": 2,
+          "exit": 0
+        },
+        "SW": {
+          "enter": 10,
+          "exit": 15
+        },
+        "NW": {
+          "enter": 8,
+          "exit": 3
+        }
+      },
+      "comparison": [
+        {
+          "video": "11_5_2025_17/GX010457.MP4",
+          "video_title": "GX010457",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "NE",
+          "ground_truth_in": 1,
+          "predicted_in": 1,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 3,
+          "predicted_out": 2,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 1,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_17/GX010457.MP4",
+          "video_title": "GX010457",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "SE",
+          "ground_truth_in": 2,
+          "predicted_in": 1,
+          "in_error": -1,
+          "in_abs_error": 1,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 1,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_17/GX010457.MP4",
+          "video_title": "GX010457",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "SW",
+          "ground_truth_in": 10,
+          "predicted_in": 2,
+          "in_error": -8,
+          "in_abs_error": 8,
+          "ground_truth_out": 15,
+          "predicted_out": 7,
+          "out_error": -8,
+          "out_abs_error": 8,
+          "total_abs_error": 16,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_17/GX010457.MP4",
+          "video_title": "GX010457",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "NW",
+          "ground_truth_in": 8,
+          "predicted_in": 1,
+          "in_error": -7,
+          "in_abs_error": 7,
+          "ground_truth_out": 3,
+          "predicted_out": 1,
+          "out_error": -2,
+          "out_abs_error": 2,
+          "total_abs_error": 9,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010457_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "11_5_2025_17/GX010458.MP4",
+      "video_title": "GX010458",
+      "colony_id": "17",
+      "video_date": "11/5/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010458_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 0,
+          "exit": 0
+        },
+        "SE": {
+          "enter": 0,
+          "exit": 0
+        },
+        "SW": {
+          "enter": 7,
+          "exit": 9
+        },
+        "NW": {
+          "enter": 6,
+          "exit": 5
+        }
+      },
+      "comparison": [
+        {
+          "video": "11_5_2025_17/GX010458.MP4",
+          "video_title": "GX010458",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "NE",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "11_5_2025_17/GX010458.MP4",
+          "video_title": "GX010458",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "SE",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 1,
+          "out_error": 1,
+          "out_abs_error": 1,
+          "total_abs_error": 1,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_17/GX010458.MP4",
+          "video_title": "GX010458",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "SW",
+          "ground_truth_in": 7,
+          "predicted_in": 7,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 9,
+          "predicted_out": 10,
+          "out_error": 1,
+          "out_abs_error": 1,
+          "total_abs_error": 1,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_17/GX010458.MP4",
+          "video_title": "GX010458",
+          "colony_id": "17",
+          "video_date": "11/5/25",
+          "quadrant": "NW",
+          "ground_truth_in": 6,
+          "predicted_in": 13,
+          "in_error": 7,
+          "in_abs_error": 7,
+          "ground_truth_out": 5,
+          "predicted_out": 5,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 7,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010458_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "11_5_2025_57/GX010478.MP4",
+      "video_title": "GX010478",
+      "colony_id": "57",
+      "video_date": "11/5/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010478_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 10,
+          "exit": 9
+        },
+        "SE": {
+          "enter": 7,
+          "exit": 7
+        },
+        "SW": {
+          "enter": 3,
+          "exit": 3
+        },
+        "NW": {
+          "enter": 4,
+          "exit": 6
+        }
+      },
+      "comparison": [
+        {
+          "video": "11_5_2025_57/GX010478.MP4",
+          "video_title": "GX010478",
+          "colony_id": "57",
+          "video_date": "11/5/25",
+          "quadrant": "NE",
+          "ground_truth_in": 10,
+          "predicted_in": 6,
+          "in_error": -4,
+          "in_abs_error": 4,
+          "ground_truth_out": 9,
+          "predicted_out": 6,
+          "out_error": -3,
+          "out_abs_error": 3,
+          "total_abs_error": 7,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_57/GX010478.MP4",
+          "video_title": "GX010478",
+          "colony_id": "57",
+          "video_date": "11/5/25",
+          "quadrant": "SE",
+          "ground_truth_in": 7,
+          "predicted_in": 6,
+          "in_error": -1,
+          "in_abs_error": 1,
+          "ground_truth_out": 7,
+          "predicted_out": 5,
+          "out_error": -2,
+          "out_abs_error": 2,
+          "total_abs_error": 3,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_57/GX010478.MP4",
+          "video_title": "GX010478",
+          "colony_id": "57",
+          "video_date": "11/5/25",
+          "quadrant": "SW",
+          "ground_truth_in": 3,
+          "predicted_in": 3,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 3,
+          "predicted_out": 3,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "11_5_2025_57/GX010478.MP4",
+          "video_title": "GX010478",
+          "colony_id": "57",
+          "video_date": "11/5/25",
+          "quadrant": "NW",
+          "ground_truth_in": 4,
+          "predicted_in": 4,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 6,
+          "predicted_out": 5,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 1,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010478_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "11_5_2025_57/GX010479.MP4",
+      "video_title": "GX010479",
+      "colony_id": "57",
+      "video_date": "11/5/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010479_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 6,
+          "exit": 11
+        },
+        "SE": {
+          "enter": 15,
+          "exit": 20
+        },
+        "SW": {
+          "enter": 8,
+          "exit": 5
+        },
+        "NW": {
+          "enter": 10,
+          "exit": 6
+        }
+      },
+      "comparison": [
+        {
+          "video": "11_5_2025_57/GX010479.MP4",
+          "video_title": "GX010479",
+          "colony_id": "57",
+          "video_date": "11/5/25",
+          "quadrant": "NE",
+          "ground_truth_in": 6,
+          "predicted_in": 3,
+          "in_error": -3,
+          "in_abs_error": 3,
+          "ground_truth_out": 11,
+          "predicted_out": 5,
+          "out_error": -6,
+          "out_abs_error": 6,
+          "total_abs_error": 9,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_57/GX010479.MP4",
+          "video_title": "GX010479",
+          "colony_id": "57",
+          "video_date": "11/5/25",
+          "quadrant": "SE",
+          "ground_truth_in": 15,
+          "predicted_in": 10,
+          "in_error": -5,
+          "in_abs_error": 5,
+          "ground_truth_out": 20,
+          "predicted_out": 19,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 6,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_57/GX010479.MP4",
+          "video_title": "GX010479",
+          "colony_id": "57",
+          "video_date": "11/5/25",
+          "quadrant": "SW",
+          "ground_truth_in": 8,
+          "predicted_in": 8,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 5,
+          "predicted_out": 5,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "11_5_2025_57/GX010479.MP4",
+          "video_title": "GX010479",
+          "colony_id": "57",
+          "video_date": "11/5/25",
+          "quadrant": "NW",
+          "ground_truth_in": 10,
+          "predicted_in": 7,
+          "in_error": -3,
+          "in_abs_error": 3,
+          "ground_truth_out": 6,
+          "predicted_out": 5,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 4,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010479_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "11_5_2025_57/GX010480.MP4",
+      "video_title": "GX010480",
+      "colony_id": "57",
+      "video_date": "11/5/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010480_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 0,
+          "exit": 0
+        },
+        "SE": {
+          "enter": 3,
+          "exit": 5
+        },
+        "SW": {
+          "enter": 11,
+          "exit": 7
+        },
+        "NW": {
+          "enter": 6,
+          "exit": 7
+        }
+      },
+      "comparison": [
+        {
+          "video": "11_5_2025_57/GX010480.MP4",
+          "video_title": "GX010480",
+          "colony_id": "57",
+          "video_date": "11/5/25",
+          "quadrant": "NE",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "11_5_2025_57/GX010480.MP4",
+          "video_title": "GX010480",
+          "colony_id": "57",
+          "video_date": "11/5/25",
+          "quadrant": "SE",
+          "ground_truth_in": 3,
+          "predicted_in": 3,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 5,
+          "predicted_out": 4,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 1,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_57/GX010480.MP4",
+          "video_title": "GX010480",
+          "colony_id": "57",
+          "video_date": "11/5/25",
+          "quadrant": "SW",
+          "ground_truth_in": 11,
+          "predicted_in": 5,
+          "in_error": -6,
+          "in_abs_error": 6,
+          "ground_truth_out": 7,
+          "predicted_out": 4,
+          "out_error": -3,
+          "out_abs_error": 3,
+          "total_abs_error": 9,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_57/GX010480.MP4",
+          "video_title": "GX010480",
+          "colony_id": "57",
+          "video_date": "11/5/25",
+          "quadrant": "NW",
+          "ground_truth_in": 6,
+          "predicted_in": 3,
+          "in_error": -3,
+          "in_abs_error": 3,
+          "ground_truth_out": 7,
+          "predicted_out": 5,
+          "out_error": -2,
+          "out_abs_error": 2,
+          "total_abs_error": 5,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010480_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "11_5_2025_58/GX010496.MP4",
+      "video_title": "GX010496",
+      "colony_id": "58",
+      "video_date": "11/5/2025",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010496_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 12,
+          "exit": 2
+        },
+        "SE": {
+          "enter": 4,
+          "exit": 0
+        },
+        "SW": {
+          "enter": 76,
+          "exit": 81
+        },
+        "NW": {
+          "enter": 44,
+          "exit": 51
+        }
+      },
+      "comparison": [
+        {
+          "video": "11_5_2025_58/GX010496.MP4",
+          "video_title": "GX010496",
+          "colony_id": "58",
+          "video_date": "11/5/2025",
+          "quadrant": "NE",
+          "ground_truth_in": 12,
+          "predicted_in": 5,
+          "in_error": -7,
+          "in_abs_error": 7,
+          "ground_truth_out": 2,
+          "predicted_out": 1,
+          "out_error": -1,
+          "out_abs_error": 1,
+          "total_abs_error": 8,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_58/GX010496.MP4",
+          "video_title": "GX010496",
+          "colony_id": "58",
+          "video_date": "11/5/2025",
+          "quadrant": "SE",
+          "ground_truth_in": 4,
+          "predicted_in": 0,
+          "in_error": -4,
+          "in_abs_error": 4,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 4,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_58/GX010496.MP4",
+          "video_title": "GX010496",
+          "colony_id": "58",
+          "video_date": "11/5/2025",
+          "quadrant": "SW",
+          "ground_truth_in": 76,
+          "predicted_in": 20,
+          "in_error": -56,
+          "in_abs_error": 56,
+          "ground_truth_out": 81,
+          "predicted_out": 23,
+          "out_error": -58,
+          "out_abs_error": 58,
+          "total_abs_error": 114,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_58/GX010496.MP4",
+          "video_title": "GX010496",
+          "colony_id": "58",
+          "video_date": "11/5/2025",
+          "quadrant": "NW",
+          "ground_truth_in": 44,
+          "predicted_in": 23,
+          "in_error": -21,
+          "in_abs_error": 21,
+          "ground_truth_out": 51,
+          "predicted_out": 30,
+          "out_error": -21,
+          "out_abs_error": 21,
+          "total_abs_error": 42,
+          "exact_match": 0
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010496_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "11_5_2025_59/GX010766.MP4",
+      "video_title": "GX010766",
+      "colony_id": "59",
+      "video_date": "11/5/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010766_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 0,
+          "exit": 0
+        },
+        "SE": {
+          "enter": 0,
+          "exit": 0
+        },
+        "SW": {
+          "enter": 2,
+          "exit": 2
+        },
+        "NW": {
+          "enter": 1,
+          "exit": 0
+        }
+      },
+      "comparison": [
+        {
+          "video": "11_5_2025_59/GX010766.MP4",
+          "video_title": "GX010766",
+          "colony_id": "59",
+          "video_date": "11/5/25",
+          "quadrant": "NE",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "11_5_2025_59/GX010766.MP4",
+          "video_title": "GX010766",
+          "colony_id": "59",
+          "video_date": "11/5/25",
+          "quadrant": "SE",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "11_5_2025_59/GX010766.MP4",
+          "video_title": "GX010766",
+          "colony_id": "59",
+          "video_date": "11/5/25",
+          "quadrant": "SW",
+          "ground_truth_in": 2,
+          "predicted_in": 2,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 2,
+          "predicted_out": 2,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "11_5_2025_59/GX010766.MP4",
+          "video_title": "GX010766",
+          "colony_id": "59",
+          "video_date": "11/5/25",
+          "quadrant": "NW",
+          "ground_truth_in": 1,
+          "predicted_in": 1,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010766_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "11_5_2025_59/GX010767.MP4",
+      "video_title": "GX010767",
+      "colony_id": "59",
+      "video_date": "11/5/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010767_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 0,
+          "exit": 1
+        },
+        "SE": {
+          "enter": 0,
+          "exit": 0
+        },
+        "SW": {
+          "enter": 0,
+          "exit": 0
+        },
+        "NW": {
+          "enter": 0,
+          "exit": 0
+        }
+      },
+      "comparison": [
+        {
+          "video": "11_5_2025_59/GX010767.MP4",
+          "video_title": "GX010767",
+          "colony_id": "59",
+          "video_date": "11/5/25",
+          "quadrant": "NE",
+          "ground_truth_in": 0,
+          "predicted_in": 1,
+          "in_error": 1,
+          "in_abs_error": 1,
+          "ground_truth_out": 1,
+          "predicted_out": 1,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 1,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_59/GX010767.MP4",
+          "video_title": "GX010767",
+          "colony_id": "59",
+          "video_date": "11/5/25",
+          "quadrant": "SE",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "11_5_2025_59/GX010767.MP4",
+          "video_title": "GX010767",
+          "colony_id": "59",
+          "video_date": "11/5/25",
+          "quadrant": "SW",
+          "ground_truth_in": 0,
+          "predicted_in": 1,
+          "in_error": 1,
+          "in_abs_error": 1,
+          "ground_truth_out": 0,
+          "predicted_out": 1,
+          "out_error": 1,
+          "out_abs_error": 1,
+          "total_abs_error": 2,
+          "exact_match": 0
+        },
+        {
+          "video": "11_5_2025_59/GX010767.MP4",
+          "video_title": "GX010767",
+          "colony_id": "59",
+          "video_date": "11/5/25",
+          "quadrant": "NW",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010767_counts.csv",
+      "annotated_video": null
+    },
+    {
+      "video": "11_5_2025_59/GX010768.MP4",
+      "video_title": "GX010768",
+      "colony_id": "59",
+      "video_date": "11/5/25",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010768_circle.json",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "ground_truth": {
+        "NE": {
+          "enter": 0,
+          "exit": 0
+        },
+        "SE": {
+          "enter": 0,
+          "exit": 0
+        },
+        "SW": {
+          "enter": 0,
+          "exit": 0
+        },
+        "NW": {
+          "enter": 0,
+          "exit": 0
+        }
+      },
+      "comparison": [
+        {
+          "video": "11_5_2025_59/GX010768.MP4",
+          "video_title": "GX010768",
+          "colony_id": "59",
+          "video_date": "11/5/25",
+          "quadrant": "NE",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "11_5_2025_59/GX010768.MP4",
+          "video_title": "GX010768",
+          "colony_id": "59",
+          "video_date": "11/5/25",
+          "quadrant": "SE",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "11_5_2025_59/GX010768.MP4",
+          "video_title": "GX010768",
+          "colony_id": "59",
+          "video_date": "11/5/25",
+          "quadrant": "SW",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        },
+        {
+          "video": "11_5_2025_59/GX010768.MP4",
+          "video_title": "GX010768",
+          "colony_id": "59",
+          "video_date": "11/5/25",
+          "quadrant": "NW",
+          "ground_truth_in": 0,
+          "predicted_in": 0,
+          "in_error": 0,
+          "in_abs_error": 0,
+          "ground_truth_out": 0,
+          "predicted_out": 0,
+          "out_error": 0,
+          "out_abs_error": 0,
+          "total_abs_error": 0,
+          "exact_match": 1
+        }
+      ],
+      "event_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/events/GX010768_counts.csv",
+      "annotated_video": null
+    }
+  ],
+  "files": {
+    "comparison": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/regression_comparison.csv",
+    "results": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/regression_results.csv",
+    "plot": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/regression_plot.png",
+    "run_metadata": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/regression_run_metadata.json",
+    "summary": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/regression_2026-12-01_15-21-40/regression_summary.json"
+  }
+}

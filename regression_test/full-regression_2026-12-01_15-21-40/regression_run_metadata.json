@@ -1,0 +1,434 @@
+{
+  "metadata_schema_version": 2,
+  "mode": "regression",
+  "date": "2026-12-01",
+  "time": "15:21:40",
+  "timezone": "PST",
+  "run_started_at_local": "2026-12-01T15:21:40.712482-08:00",
+  "run_started_at_utc": "2026-12-01T23:21:40.712482+00:00",
+  "code_version": "d31da62-dirty",
+  "git_detected": {
+    "repository_detected": true,
+    "commit_hash": "d31da62caf291abd6e5d6fb9460f11027e5ce47d",
+    "commit_short_hash": "d31da62caf29",
+    "commit_date": "2026-12-01T15:15:01-08:00",
+    "branch": "fall2026",
+    "working_tree_dirty": true,
+    "source_file_sha256": "57de8e4b30915b8b9e3a1ce3b23041f144fb1dce919006ac4cab9482456d76a7"
+  },
+  "script": {
+    "file_name": "ant_tracker_modular.py",
+    "absolute_path": "/home/livia/Fall2026/Ant_Counter/ant_tracker_modular.py",
+    "source_file_sha256": "57de8e4b30915b8b9e3a1ce3b23041f144fb1dce919006ac4cab9482456d76a7"
+  },
+  "command_line": [
+    "ant_tracker_modular.py",
+    "--gui"
+  ],
+  "parameters": {
+    "file": "/home/livia/Fall2026/Ant_Counter/annotations/ant_tuning_parameters.json",
+    "file_sha256": "51014b043c41d5c95815512273054ef298ada75c43134313bfc77a9332cdc02d",
+    "values_used": {
+      "DIFF_THRESH": 11,
+      "FRAME_STRIDE": 5,
+      "MIN_BLOB_AREA": 37,
+      "MAX_BLOB_AREA": 900,
+      "MORPH_CLOSE_SIZE": 3,
+      "MORPH_OPEN_SIZE": 1,
+      "CLUSTER_DISTANCE": 20,
+      "VIBRATION_PCT": 11.0,
+      "KF_PROC_POS": 8.741806546774981,
+      "KF_PROC_VEL": 2.091664006648647,
+      "KF_MEAS_POS": 3.18370013729695,
+      "MAX_TRACK_DIST": 72,
+      "TEMPORAL_MAX_GAP": 6,
+      "REACQUIRE_DISTANCE_SCALE": 1.4,
+      "MAX_COAST_FRAMES": 2,
+      "MIN_TRACK_AGE": 8,
+      "MIN_MATCH_STREAK": 3,
+      "PROCESS_SCALE": 0.35,
+      "BUFFER_ZONE": 10,
+      "CROSS_HYSTERESIS_FRAMES": 4,
+      "PATH_CONFIRM_FRAMES": 4
+    }
+  },
+  "execution": {
+    "videos_directory": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample",
+    "video_files": null,
+    "recursive": true,
+    "video_count_found": 101,
+    "video_count_evaluated": 46,
+    "render_video": false,
+    "shared_circle_file": null
+  },
+  "videos": [
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_24_2025_17/GX010392.MP4",
+      "ground_truth_title": "GX010392",
+      "colony_id": "17",
+      "video_date": "10/24/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010392_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_24_2025_17/GX010393.MP4",
+      "ground_truth_title": "GX010393",
+      "colony_id": "17",
+      "video_date": "10/24/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010393_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_24_2025_17/GX010394.MP4",
+      "ground_truth_title": "GX010394",
+      "colony_id": "17",
+      "video_date": "10/24/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010394_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_24_2025_17/GX010395.MP4",
+      "ground_truth_title": "GX010395",
+      "colony_id": "17",
+      "video_date": "10/24/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010395_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_24_2025_17/GX010396.MP4",
+      "ground_truth_title": "GX010396",
+      "colony_id": "17",
+      "video_date": "10/24/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010396_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_24_2025_17/GX010397.MP4",
+      "ground_truth_title": "GX010397",
+      "colony_id": "17",
+      "video_date": "10/24/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010397_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_24_2025_17/GX010398.MP4",
+      "ground_truth_title": "GX010398",
+      "colony_id": "17",
+      "video_date": "10/24/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010398_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_24_2025_17/GX010399.MP4",
+      "ground_truth_title": "GX010399",
+      "colony_id": "17",
+      "video_date": "10/24/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010399_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_24_2025_57/GX010408.MP4",
+      "ground_truth_title": "GX010408",
+      "colony_id": "57",
+      "video_date": "10/24/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010408_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_24_2025_57/GX010410.MP4",
+      "ground_truth_title": "GX010410",
+      "colony_id": "57",
+      "video_date": "10/24/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010410_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_24_2025_57/GX010412.MP4",
+      "ground_truth_title": "GX010412",
+      "colony_id": "57",
+      "video_date": "10/24/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010412_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_24_2025_58/GX010444.MP4",
+      "ground_truth_title": "GX010444",
+      "colony_id": "58",
+      "video_date": "10/24/2025",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010444_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_24_2025_58/GX010445.MP4",
+      "ground_truth_title": "GX010445",
+      "colony_id": "58",
+      "video_date": "10/24/2025",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010445_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_24_2025_58/GX010446.MP4",
+      "ground_truth_title": "GX010446",
+      "colony_id": "58",
+      "video_date": "10/24/2025",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010446_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_24_2025_59/GX010716.MP4",
+      "ground_truth_title": "GX010716",
+      "colony_id": "59",
+      "video_date": "10/24/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010716_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_24_2025_59/GX010717.MP4",
+      "ground_truth_title": "GX010717",
+      "colony_id": "59",
+      "video_date": "10/24/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010717_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_9_2025_17/GX010287.MP4",
+      "ground_truth_title": "GX010287",
+      "colony_id": "17",
+      "video_date": "10/9/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010287_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_9_2025_17/GX010288.MP4",
+      "ground_truth_title": "GX010288",
+      "colony_id": "17",
+      "video_date": "10/9/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010288_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_9_2025_17/GX010289.MP4",
+      "ground_truth_title": "GX010289",
+      "colony_id": "17",
+      "video_date": "10/9/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010289_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_9_2025_17/GX010290.MP4",
+      "ground_truth_title": "GX010290",
+      "colony_id": "17",
+      "video_date": "10/9/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010290_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_9_2025_17/GX010291.MP4",
+      "ground_truth_title": "GX010291",
+      "colony_id": "17",
+      "video_date": "10/9/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010291_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_9_2025_17/GX010292.MP4",
+      "ground_truth_title": "GX010292",
+      "colony_id": "17",
+      "video_date": "10/9/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010292_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_9_2025_17/GX010293.MP4",
+      "ground_truth_title": "GX010293",
+      "colony_id": "17",
+      "video_date": "10/9/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010293_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_9_2025_17/GX010294.MP4",
+      "ground_truth_title": "GX010294",
+      "colony_id": "17",
+      "video_date": "10/9/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010294_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_9_2025_57/GX010304.MP4",
+      "ground_truth_title": "GX010304",
+      "colony_id": "57",
+      "video_date": "10/9/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010304_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_9_2025_57/GX010305.MP4",
+      "ground_truth_title": "GX010305",
+      "colony_id": "57",
+      "video_date": "10/9/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010305_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_9_2025_57/GX010306.MP4",
+      "ground_truth_title": "GX010306",
+      "colony_id": "57",
+      "video_date": "10/9/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010306_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_9_2025_57/GX010307.MP4",
+      "ground_truth_title": "GX010307",
+      "colony_id": "57",
+      "video_date": "10/9/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010307_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_9_2025_57/GX010308.MP4",
+      "ground_truth_title": "GX010308",
+      "colony_id": "57",
+      "video_date": "10/9/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010308_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_9_2025_58/GX010340.MP4",
+      "ground_truth_title": "GX010340",
+      "colony_id": "58",
+      "video_date": "10/9/2025",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010340_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_9_2025_58/GX010342.MP4",
+      "ground_truth_title": "GX010342",
+      "colony_id": "58",
+      "video_date": "10/9/2025",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010342_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_9_2025_58/GX010344.MP4",
+      "ground_truth_title": "GX010344",
+      "colony_id": "58",
+      "video_date": "10/9/2025",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010344_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/11_5_2025_17/GX010452.MP4",
+      "ground_truth_title": "GX010452",
+      "colony_id": "17",
+      "video_date": "11/5/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010452_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/11_5_2025_17/GX010453.MP4",
+      "ground_truth_title": "GX010453",
+      "colony_id": "17",
+      "video_date": "11/5/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010453_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/11_5_2025_17/GX010454.MP4",
+      "ground_truth_title": "GX010454",
+      "colony_id": "17",
+      "video_date": "11/5/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010454_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/11_5_2025_17/GX010455.MP4",
+      "ground_truth_title": "GX010455",
+      "colony_id": "17",
+      "video_date": "11/5/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010455_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/11_5_2025_17/GX010456.MP4",
+      "ground_truth_title": "GX010456",
+      "colony_id": "17",
+      "video_date": "11/5/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010456_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/11_5_2025_17/GX010457.MP4",
+      "ground_truth_title": "GX010457",
+      "colony_id": "17",
+      "video_date": "11/5/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010457_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/11_5_2025_17/GX010458.MP4",
+      "ground_truth_title": "GX010458",
+      "colony_id": "17",
+      "video_date": "11/5/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010458_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/11_5_2025_57/GX010478.MP4",
+      "ground_truth_title": "GX010478",
+      "colony_id": "57",
+      "video_date": "11/5/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010478_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/11_5_2025_57/GX010479.MP4",
+      "ground_truth_title": "GX010479",
+      "colony_id": "57",
+      "video_date": "11/5/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010479_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/11_5_2025_57/GX010480.MP4",
+      "ground_truth_title": "GX010480",
+      "colony_id": "57",
+      "video_date": "11/5/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010480_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/11_5_2025_58/GX010496.MP4",
+      "ground_truth_title": "GX010496",
+      "colony_id": "58",
+      "video_date": "11/5/2025",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010496_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/11_5_2025_59/GX010766.MP4",
+      "ground_truth_title": "GX010766",
+      "colony_id": "59",
+      "video_date": "11/5/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010766_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/11_5_2025_59/GX010767.MP4",
+      "ground_truth_title": "GX010767",
+      "colony_id": "59",
+      "video_date": "11/5/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010767_circle.json"
+    },
+    {
+      "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/11_5_2025_59/GX010768.MP4",
+      "ground_truth_title": "GX010768",
+      "colony_id": "59",
+      "video_date": "11/5/25",
+      "ground_truth_csv": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/dataset_ground_truth.csv",
+      "circle_file": "/home/livia/Fall2026/Ant_Counter/regression_test/out-of-sample/GX010768_circle.json"
+    }
+  ]
+}

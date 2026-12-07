@@ -1,0 +1,6 @@
+quadrant,enters,exits
+NE,8,2
+SE,4,5
+SW,3,7
+NW,8,6
+TOTAL,23,20

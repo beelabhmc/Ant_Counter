@@ -1,0 +1,4 @@
+timestamp_s,time,frame,event,quadrant,enter_count,exit_count,ant_id,x_orig,y_orig
+63.847,0:01:03,3827,enter_SE,SE,1,0,2543,2055.2,1321.9
+63.847,0:01:03,3827,enter_SE,SE,2,0,2551,2057.5,1321.1
+282.866,0:04:42,16955,exit_NW,NW,0,1,8377,1705.2,584.2
