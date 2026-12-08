@@ -353,7 +353,7 @@ Output, saved after every change:
 Copy the CSVs into your ground-truth folder for `--optimize`. Guessing needs the tracker's packages (numpy, scipy), which the conda environment already has.
 
 
-### Past Results and Ground Truth
+## Past Results and Ground Truth
 In the Fall 2026 semester, our past annotations and results are stored in the [Google Drive](https://drive.google.com/drive/folders/1XrcyZ6SMm0tTXAS70LE87tKhPzszRyq7): `Bee Lab/Projects/Ant Tracking/Harvester Ant Tracking`.
 
 
