@@ -6,15 +6,17 @@ Counts ants entering and leaving a hole through each quadrant (NE, SE, SW, NW). 
 
 - [Set up](#set-up)
 - [Common tasks](#common-tasks)
-- [All options](#all-options)
+- [ Modes](#all-modes)
+    1) [Ant Tracking](#ant-tracking)
+        - [Inputs](#tracking-inputs) · [Options](#tracking-options) · [GUI](#tracking-in-the-gui) · [CLI](#tracking-from-the-cli) · [Outputs](#tracking-outputs)
+    2. [Hyperparameter Optimization](#hyperparameter-optimization)
+    3. [Regression](#regression)
+        - [Inputs](#regression-inputs) · [Options](#regression-options) · [CLI and GUI](#running-regression) · [Outputs](#regression-outputs)
 - [Circle files](#circle-files)
 - [Ground-truth formats](#ground-truth-formats)
+    - [Regression Format](#regression-format)  · [Optimization Format](#optimization-format)
 - [Ant Annotator](#ant-annotator)
-- [Ant Tracking](#ant-tracking)
-  - [Inputs](#tracking-inputs) · [Options](#tracking-options) · [GUI](#tracking-in-the-gui) · [CLI](#tracking-from-the-cli) · [Outputs](#tracking-outputs)
-- [Hyperparameter Optimization](#hyperparameter-optimization)
-- [Regression](#regression)
-  - [Inputs](#regression-inputs) · [Options](#regression-options) · [CLI and GUI](#running-regression) · [Outputs](#regression-outputs)
+- [Past Results and Ground Truth](#past-results)
 
 ## Set up
 
@@ -73,159 +75,17 @@ python ant_tracker_modular.py --optimize --ground-truth annotations/ground-truth
 python ant_tracker_modular.py --run --videos /path/to/videos --no-prompt --code-version v1.2.0
 ```
 
-## All options
+## All Modes
 
-Pick **one mode**: `--run`, `--regression`, `--optimize`, or none (GUI). `--gui` combines with `--run` options or `--regression` to open the GUI pre-filled.
+### Pick One Mode: Run, Regression, or Optimization
 
-### Modes
-
-| Option | What it does |
-|---|---|
-| *(none)* | Opens the GUI |
-| `--run` | Counts ants in video(s) without the GUI |
-| `--gui` | Opens the GUI with the other options pre-filled. With `--regression`, opens the Regression tab. Nothing starts until you click |
-| `--regression [CSV_OR_FOLDER]` | Runs the tracker on videos that have hand counts and compares the counts (slope, intercept, R², MAE, RMSE, plot) |
-| `--optimize [DATASET]` | Tunes detection settings with Optuna against hand-labeled ant positions |
-
-### Inputs and outputs
-
-| Option | Used by | Default | What it does |
-|---|---|---|---|
-| `--videos FOLDER` | run, gui, regression, optimize | asked in a terminal | Folder of videos (`.mp4 .MP4 .mov .avi .mkv .m4v`, any letter case) |
-| `--video FILE` | run, gui, regression | — | One video instead of a folder. Repeat for several videos from any folders |
-| `--ground-truth PATH` | regression, optimize | — | Hand counts (regression; same as giving the path to `--regression`) or labeled positions folder (optimize) |
-| `--parameters FILE` | all | built-in values | JSON settings preset, e.g. `annotations/ant_tuning_parameters.json`. `--settings` is the same |
-| `--circle-file FILE` | run, gui, regression | per-video files | One circle for every video. See [Circle files](#circle-files) |
-| `--output FOLDER` | run, regression, optimize | see below | Where results go |
-| `--render-video` | run, regression | off | Also write annotated `<name>_counted.mp4` (slow) |
-| `--no-render-video` | run, regression | — | Turn rendering off |
-| `--code-version TEXT` | run, regression, optimize | asked (Enter = from git) | GitHub commit/tag/release saved in the run metadata |
-| `--no-prompt` | all | off | Error instead of asking for missing inputs (automatic when not in a terminal) |
-
-Default output folders:
-- `--run --videos X` → `X/batch_results/`
-- `--run --video F` → `./outputs/`
-- `--regression --videos X` → `X/regression_results/regression_<date-time>/`
-- `--regression --video F` → `<folder of the first video>/regression_results/regression_<date-time>/`
-- `--optimize` → the dataset folder or `<videos>/optuna_results/`, with a new `optuna_<date-time>/` per run
-
-### Batch options (`--run`, `--gui`; `--recursive` also with `--regression`)
-
-| Option | Default | What it does |
+| Mode | Option | What it does |
 |---|---|---|
-| `--recursive` | off | Include videos in all subfolders of `--videos` (hidden folders are skipped). With `--run`, outputs mirror the folder tree (`videos/a/X.MP4` → `<output>/a/X_*`) |
-| `--strict` | off | Stop before starting if any circle is missing or invalid, and stop at the first failed video. Without it, those videos are skipped and listed at the end |
-
-### Regression options
-
-| Option | Default | What it does |
-|---|---|---|
-| `--quadrant NE\|SE\|SW\|NW` | all | Score one quadrant only |
-| `--skip-missing-circles` | off | Skip matched videos with no valid circle (they are listed) instead of stopping |
-| `--show-plot` | off | Also open the plot window (the PNG is always saved) |
-
-### Optimization options
-
-| Option | Default | What it does |
-|---|---|---|
-| `--trials N` | 30 | Number of additional Optuna trials |
-| `--match-distance PX` | 25 | How close (original pixels) a detection must be to a label to count as a match |
-| `--seed N` | 42 | Random seed for the Optuna sampler |
-
-## Circle files
-
-Every video needs a circle: the hole's center, its radius, and which way is north. It is stored as `<video name>_circle.json`, where the name matches the video file name without its extension (`GX010287.MP4` with `GX010287_circle.json`; letter case must match on Linux).
-
-**Making one:** in the GUI's Count ants tab, open the video, click the hole center, then click toward north, set the radius, and click **Save circle…**. Keep the suggested name and save it next to the video. Processing a video also writes the circle it used into the output folder.
-
-
-### Placement of Circle Files
-
-| Count ants (`--run` ) | Regression (`--regression` and Regression tab) |
-|---|---|
-| Next to the video: `videos/GX010287_circle.json` | Next to the video: `videos/GX010287_circle.json` |
-| In the output folder: `<output>/GX010287_circle.json` (same subfolder when `--recursive`) | In the hand-counts folder (the folder holding the ground-truth CSV) |
-
-
-**Simplest setup that works for every mode:** keep each `<name>_circle.json` next to its video.
-
-```
-videos/
-  GX010287.MP4
-  GX010287_circle.json
-  GX010289.MP4
-  GX010289_circle.json
-```
-
-## Ground-truth formats
-
-There are two different kinds of ground truth.
-
-### Hand counts for regression
-
-**Recommended: one consolidated CSV**, one row per video:
-
-```csv
-Video_Title,Colony_ID,Video_Date,NW_Enter,NW_Exit,NE_Enter,NE_Exit,SW_Enter,SW_Exit,SE_Enter,SE_Exit
-GX010287,17,10/9/25,18,12,7,9,5,13,4,5
-GX010288,17,10/9/25,19,7,15,21,3,1,2,2
-GX010499,58,11/5/2025,,,,,,,,
-```
-
-- **Counts** are whole numbers ≥ 0. Each quadrant needs both Enter and Exit, or neither.
-- **`Video_Title`** matches the video file name without its extension, ignoring case. `GX010287`, `GX010287.MP4` and `gx010287.mp4` all match `GX010287.mp4`.
-- Each title may appear only once.
-
-### Labeled positions for optimization
-
-One CSV per video in `ground-truth/`, with the same name as the video (`videos/clip01.mp4` for `ground-truth/clip01.csv`), made with the [Ant Annotator](#ant-annotator):
-
-```csv
-timestamp,frame,ant_x,ant_y
-0.000,0,1650.2,1402.8
-0.000,0,1712.5,1388.1
-1.001,30,1655.0,1398.4
-```
-
-- One row per visible ant per labeled frame.
-- `frame` is zero-based; `ant_x`/`ant_y` are in the video's original pixels.
-- An `ant_id` column is allowed and ignored. Header case doesn't matter (`Timestamp` works).
-- Unlike regression, every label CSV must have a matching video, or the run stops.
-
-## Ant Annotator
-
-Marks ant centers on 30-second clips to make the labeled positions that [Hyperparameter Optimization](#hyperparameter-optimization) uses. One frame per second is annotated (30 frames per clip).
-
-```bash
-cd annotations
-python ant_annotator.py                                          # click every ant yourself
-python ant_annotator.py --tracker ../ant_tracker_modular.py      # start from guessed points
-python ant_annotator.py --tracker ../ant_tracker_modular.py --parameters ant_tuning_parameters.json
-```
-
-| Option | Mandatory? | What it does |
-|---|---|---|
-| `--tracker PATH` | optional | Path to `ant_tracker_modular.py`. The tracker runs on each new clip and pre-fills every frame with guessed points. |
-| `--parameters JSON` | optional (needs `--tracker`) | Tracker settings for the guesses; tuned settings guess better than the defaults |
-
-1. Choose the **Output folder**, **Add videos**, pick a start time and click **Go — annotate**.
-2. On each frame:
-   - **Click** to add a point.
-   - **Drag** a point to move it.
-   - **Right-click** a point to delete it.
-   - **Ctrl+Z** undoes.
-
-   Guesses show in yellow, your own points in blue, and points on a confirmed frame in green.
-3. Press **Enter** (Confirm frame) when the frame is right, including a frame with no ants; this also moves to the next frame.
-   - **Only confirmed frames are saved to the CSV.**
-   - Leaving a frame with unconfirmed points asks whether to confirm it.
-4. The tracker can't detect ants that stand still, so look for missed ants. Untick **Show guesses** to see the frame clean.
-
-Output, saved after every change:
-- `csv/<clip>.csv` with columns `Timestamp, frame, ant_x, ant_y` (no ant IDs)
-- `progress/<clip>.json`, which **Open existing annotation** resumes; older files with IDs open fine
-
-Copy the CSVs into your ground-truth folder for `--optimize`. Guessing needs the tracker's packages (numpy, scipy), which the conda environment already has.
+|All Modes in GUI| `python ant_tracker_modular.py` | Opens the GUI, which then the user can choose run, regression, or optimization|
+|[Run](#ant-tracking)| `python ant_tracker_modular.py --run` | Counts ants in video(s) without the GUI |
+|[Regression](#regression)| `python ant_tracker_modular.py --regression [CSV_OR_FOLDER]` | Runs the tracker on videos that have hand counts and compares the counts (slope, intercept, R², MAE, RMSE, plot) |
+|[Optimization](#hyperparameter-optimization)| `python ant_tracker_modular.py --optimize [DATASET]` | Tunes detection settings with Optuna against hand-labeled ant positions |
+|GUI (optional)| `--gui` | Opens the GUI with the other options pre-filled. With `--regression`, opens the Regression tab. Nothing starts until you click |
 
 ## Ant Tracking
 
@@ -248,11 +108,15 @@ In a terminal, a missing video path is asked for instead of causing an error. Be
 
 | CLI | GUI | Default | What it does |
 |---|---|---|---|
+| `--videos FOLDER` | choose video folder | asked in a terminal | Folder of videos (`.mp4 .MP4 .mov .avi .mkv .m4v`, any letter case) |
+| `--video FILE` | drag and drop video file | — | One video instead of a folder. Repeat for several videos from any folders |
+| `--ground-truth PATH` | select folder path | — | Path to enter/exit counts |
 | `--parameters FILE` | Parameters → **Load…** | built-in | Detection settings, e.g. `annotations/ant_tuning_parameters.json` |
 | `--output FOLDER` | Output → **Select output folder…** | `./outputs` (files), `<folder>/batch_results` (folder) | Where results go |
 | `--recursive` | **Include subfolders** | off | Also process subfolders; results mirror the folder tree |
 | `--strict` | **Strict** | off | Stop instead of skipping on a missing circle or a failed video |
 | `--render-video` | **Render annotated MP4** | off (GUI: on for one video) | Write an annotated video (slow) |
+| `--no-render-video` | - | — | Turn rendering off |
 | `--circle-file FILE` | — | per-video files | One circle for every video |
 | `--code-version TEXT` | asked before each run | asked | GitHub version (commit, tag or release) saved in the metadata |
 | `--no-prompt` | — | off | Error instead of asking for missing inputs |
@@ -357,7 +221,7 @@ See [Ground-truth formats](#ground-truth-formats) for the CSV layout and matchin
 | `--recursive` | **Include subfolders** (Folder mode) | Also use videos in subfolders of the video folder |
 | `--skip-missing-circles` | **Skip videos without a circle** | Skip those videos instead of stopping |
 | `--parameters FILE` | Parameters → **Load…** | Settings to test |
-| `--quadrant NE` | **Quadrant** | Score one quadrant only |
+| `--quadrant [Quadrant]` | **Quadrant** | Score one quadrant only: NE, SE, NW, SW |
 | `--circle-file FILE` | **Circle file for all…** | One circle for every video |
 | `--output FOLDER` | **Select output folder…** | Default: `<videos>/regression_results` (with video files: next to the first video). Each run gets its own `regression_<date-time>/` folder inside it |
 | `--code-version TEXT` | asked before each run | GitHub version saved in the metadata |
@@ -391,3 +255,111 @@ Each run writes to a new `regression_<date-time>/` folder, so earlier results ar
 | `regression_run_metadata.json` | Date, code version, git details, parameter file and exact values used, videos and circles |
 
 ![alt text](image.png)
+[Credit: Regression on all ant videos](https://drive.google.com/file/d/1MXTvBeUW0G1S5Kp5cQtaTXDCFgp2XVM0/view?usp=sharing)
+
+
+## Circle files
+
+Every video needs a circle: the hole's center, its radius, and which way is north. It is stored as `<video name>_circle.json`, where the name matches the video file name without its extension (`GX010287.MP4` with `GX010287_circle.json`; letter case must match on Linux).
+
+**Making one:** in the GUI's Count ants tab, open the video, click the hole center, then click toward north, set the radius, and click **Save circle…**. Keep the suggested name and save it next to the video. Processing a video also writes the circle it used into the output folder.
+
+
+### Placement of Circle Files
+
+The circle file must be placed one of the locations: 
+- Next to the video: `videos/GX010287_circle.json`  
+- In the output folder: `<output>/GX010287_circle.json` (same subfolder when `--recursive`) 
+
+
+**Simplest setup that works for every mode:** keep each `<name>_circle.json` next to its video.
+
+```
+videos/
+  GX010287.MP4
+  GX010287_circle.json
+  GX010289.MP4
+  GX010289_circle.json
+```
+
+## Ground-truth formats
+
+There are two different kinds of ground truth.
+
+### Regression Format
+
+**Enters and Exit Counts CSV** found in [Count Data Representative Sample Sheet in Natalie Thesis Data](https://docs.google.com/spreadsheets/d/1ifabD4FscVtJ_EJD1WTrJntvPnex_h-va-ZWTJLuch4/edit?gid=1457682268#gid=1457682268):
+
+```csv
+Video_Title,Colony_ID,Video_Date,NW_Enter,NW_Exit,NE_Enter,NE_Exit,SW_Enter,SW_Exit,SE_Enter,SE_Exit
+GX010287,17,10/9/25,18,12,7,9,5,13,4,5
+GX010288,17,10/9/25,19,7,15,21,3,1,2,2
+GX010499,58,11/5/2025,,,,,,,,
+```
+
+- **Counts** are whole numbers ≥ 0. Each quadrant needs both Enter and Exit, or neither.
+- **`Video_Title`** matches the video file name without its extension, ignoring case. `GX010287`, `GX010287.MP4` and `gx010287.mp4` all match `GX010287.mp4`.
+- Each title may appear only once.
+
+### Optimization Format
+
+One CSV per video in `ground-truth/`, with the same name as the video (`videos/clip01.mp4` for `ground-truth/clip01.csv`), made with the [Ant Annotator](#ant-annotator):
+
+```csv
+timestamp,frame,ant_x,ant_y
+0.000,0,1650.2,1402.8
+0.000,0,1712.5,1388.1
+1.001,30,1655.0,1398.4
+```
+
+- One row per visible ant per labeled frame.
+- `frame` is zero-based; `ant_x`/`ant_y` are in the video's original pixels.
+- An `ant_id` column is allowed and ignored. Header case doesn't matter (`Timestamp` works).
+- Unlike regression, every label CSV must have a matching video, or the run stops.
+
+## Ant Annotator
+
+Marks ant centers on 30-second clips to make the labeled positions that [Hyperparameter Optimization](#hyperparameter-optimization) uses. One frame per second is annotated (30 frames per clip).
+
+```bash
+cd annotations
+python ant_annotator.py                                          # click every ant yourself
+python ant_annotator.py --tracker ../ant_tracker_modular.py      # start from guessed points
+python ant_annotator.py --tracker ../ant_tracker_modular.py --parameters ant_tuning_parameters.json
+```
+
+| Option | Mandatory? | What it does |
+|---|---|---|
+| `--tracker PATH` | optional | Path to `ant_tracker_modular.py`. The tracker runs on each new clip and pre-fills every frame with guessed points. |
+| `--parameters JSON` | optional (needs `--tracker`) | Tracker settings for the guesses; tuned settings guess better than the defaults |
+
+1. Choose the **Output folder**, **Add videos**, pick a start time and click **Go — annotate**.
+2. On each frame:
+   - **Click** to add a point.
+   - **Drag** a point to move it.
+   - **Right-click** a point to delete it.
+   - **Ctrl+Z** undoes.
+
+   Guesses show in yellow, your own points in blue, and points on a confirmed frame in green.
+3. Press **Enter** (Confirm frame) when the frame is right, including a frame with no ants; this also moves to the next frame.
+   - **Only confirmed frames are saved to the CSV.**
+   - Leaving a frame with unconfirmed points asks whether to confirm it.
+4. The tracker can't detect ants that stand still, so look for missed ants. Untick **Show guesses** to see the frame clean.
+
+Output, saved after every change:
+- `csv/<clip>.csv` with columns `Timestamp, frame, ant_x, ant_y` (no ant IDs)
+- `progress/<clip>.json`, which **Open existing annotation** resumes; older files with IDs open fine
+
+Copy the CSVs into your ground-truth folder for `--optimize`. Guessing needs the tracker's packages (numpy, scipy), which the conda environment already has.
+
+
+### Past Results and Ground Truth
+In the Fall 2026 semester, our past annotations and results are stored in the [Google Drive](https://drive.google.com/drive/folders/1XrcyZ6SMm0tTXAS70LE87tKhPzszRyq7): `Bee Lab/Projects/Ant Tracking/Harvester Ant Tracking`.
+
+
+| [Subfolder](https://drive.google.com/drive/folders/1XrcyZ6SMm0tTXAS70LE87tKhPzszRyq7) | Contents |
+|---|---|
+|`in-sample-ground-truth`| The ground truth csv files of the ant positions for videos |
+|`Optuna Studies`| Optuna-determined parameters after X number of trials. For example, trial 200 and trial 3000. | 
+|`regression_tests/insample-outputs`| The regression information for videos included in the annotations and Optuna optimization trials, including counts, circle files, batch summary, and regression graph |
+|`regression_tests/full-regression_2026-12-01_15-21-40`| The regression information for all available videos (including the insample), counts, circle files, batch summary, and regression graph |
