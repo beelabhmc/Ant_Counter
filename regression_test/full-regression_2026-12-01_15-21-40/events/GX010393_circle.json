@@ -1,0 +1,17 @@
+{
+  "video": "/mnt/aculeata/Harvester Ant Videos Fall 2025/big_rep_sample/10_24_2025_17/GX010393.MP4",
+  "circle_params": {
+    "center": [
+      2435.019659239843,
+      1342.070773263434
+    ],
+    "radius": 410.0,
+    "north_angle": 269.88330814604353
+  },
+  "orig_width": 3840,
+  "orig_height": 2160,
+  "process_scale": 0.35,
+  "detection": "frame_diff_quadrants",
+  "frame_stride": 5,
+  "diff_thresh": 11
+}
